@@ -2,5 +2,5 @@ Here you will find information pertaining to the background, usage and developme
 
 * Background
 * Deploying Bioko CIMS
-* Development
-* Community and contribution
+* Development instructions
+* How to contribute
