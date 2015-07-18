@@ -1,6 +1,6 @@
 Here you will find information pertaining to the background, usage and development of CIMS Bioko.
 
 * [Background](Background)
-* Deploying Bioko CIMS
-* Development instructions
-* How to contribute
+* [Deploying CIMS Bioko](Deployment)
+* [Development instructions](Development)
+* [How to contribute](Contributing)
