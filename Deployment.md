@@ -1,4 +1,4 @@
-# Deployment
+# Deploying CIMS Bioko
 
 The following article describes how to deploy the components of CIMS Bioko on an Ubuntu 14.04 Linux system. For a high-level description of how the components fit together, please see [[Background]].
 
