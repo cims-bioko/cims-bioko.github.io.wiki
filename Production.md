@@ -21,4 +21,4 @@ Backups are periodically taken in the form of EBS snapshots. They are created an
 
 ## Access
 
-Access to the production environment is currently managed through the AWS Management console. For access to the environment, developers should send a request through the developer's group.
+Access to the production environment is currently managed through the AWS Management console. For access to the environment, developers should send a request through the [[developer's group|Communicating]].
