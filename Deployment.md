@@ -124,11 +124,20 @@ Before we can setup and run the server applications, users with appropriate priv
     echo "export JPDA_TRANSPORT=dt_socket" >> ~/OpenHDS/openhds-tomcat/bin/setenv.sh
     echo "export JAVA_OPTS=\"-Xms256m -Xmx1024m -XX:PermSize=64m -XX:MaxPermSize=1024m\""  >> ~/OpenHDS/openhds-tomcat/bin/setenv.sh
 
-#### Increasing Connection Timeout to Accommodate Limited Connectivity
+#### Accommodating Clients with Slow Connections
 
-Edit ~/OpenHDS/openhds-tomcat/conf/server.xml and change the connectionTimeout value:
+Edit ~/OpenHDS/openhds-tomcat/conf/server.xml and change the Connector configuration to include the following:
 
-    connectionTimeout="60000"
+    <Connector ...
+               
+               <!-- Wait longer before timing out, connections may be slower than usual -->
+               connectionTimeout="60000"
+               ...
+               <!-- Enable GZIP compression for xml, speeds up sync on slow connections -->
+               compression="on"
+               compressionMinSize="2048"
+               compressableMimeType="application/xml"
+               useSendfile="false" ... />
 
 #### Allow ODK Aggregate to Access Session Cookies
 
