@@ -37,6 +37,10 @@ As you can see, the life cycle for an extended form is much simpler than a demog
 
 CIMS Bioko is comprised of multiple software applications integrated to appear as one system. The high-level structure and responsibilities of its various components are described here.
 
+The following diagram outlines how the major pieces of the CIMS Bioko system are connected.
+
+![System Diagram](http://cims-bioko.github.io/images/openhds-system-diagram.svg) 
+
 ### The Server
 
 On the server-side, CIMS Bioko is made up of three pieces of software:
@@ -71,7 +75,3 @@ The OpenHDS Tablet application is the primary interface used by CIMS Bioko users
 #### ODK Collect
 
 The ODK Collect application is what handles all form data entry and form download/upload tasks. It is invoked by OpenHDS Tablet for certain activities, making it appear to be part of a single application. It only communicates with ODK Aggregate and has no awareness of the OpenHDS Tablet or Server applications.
-
-The following diagram outlines how the major pieces of the CIMS Bioko system are connected.
-
-![System Diagram](http://cims-bioko.github.io/images/openhds-system-diagram.svg) 
