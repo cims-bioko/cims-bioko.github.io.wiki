@@ -33,8 +33,45 @@ In contrast to the demographic forms, extended forms are loosely coupled to the 
 
 As you can see, the life cycle for an extended form is much simpler than a demographic form. The data collected never makes its way back to the tablet, so it can not be used to assist in subsequent data entry automatically.
 
-## System Diagram
+## The System
 
-The following diagram shows the high-level structure of the CIMS Bioko system and outlines the responsibilities of its various components. 
+CIMS Bioko is comprised of multiple software applications integrated to appear as one system. The high-level structure and responsibilities of its various components are described here.
+
+### The Server
+
+On the server-side, CIMS Bioko is made up of three pieces of software:
+
+* OpenHDS Server
+* ODK Aggregate
+* Mirth
+
+#### OpenHDS Server
+
+OpenHDS Server is responsible for tracking demographic data (individuals, locations, etc.) and responding to requests from the OpenHDS Tablet application for validating supervisor logins and demographic data synchronization. Its primary responsibility is handling core form data from the tablets, delivered indirectly through Mirth, to maintain a demographic database. This database is ultimately used, using a manual synchronization process to the OpenHDS Tablet application, to assist during the data entry process.
+
+#### ODK Aggregate
+
+ODK Aggregate is responsible for hosting data entry forms used for data collection on the tablet. All form definitions, core and extended, are uploaded by an administrator during deployment of the CIMS Bioko system. The form definitions are downloaded from Aggregate to the tablet and form instances (completed forms) are uploaded to Aggregate from the tablet. Aggregate creates one or more database tables for each form and uploaded forms instances are inserted as records in the table. Depending on whether the form definition is core or extended, the records are either routed to Mirth or used directly for reporting purposes.
+
+#### Mirth
+
+Mirth is essentially a tool for systems integration. In the CIMS Bioko system, it is employed to deliver core form data uploaded to ODK Aggregate to the demographic system, OpenHDS Server. It does this by periodically polling the ODK Aggregate database tables corresponding to the core form definitions. Newly uploaded records are identified, marked, transformed into XML and delivered to OpenHDS where they are processed and incorporated into the core demographic database.
+
+### The Tablet
+
+On the tablet, CIMS Bioko is primarily comprised of two applications:
+
+* OpenHDS Tablet
+* ODK Collect
+
+#### OpenHDS Tablet
+
+The OpenHDS Tablet application is the primary interface used by CIMS Bioko users. It is used both by supervisors and field workers to and perform administrative tasks and form data entry respectively. The application is essentially a convenient interface for launching forms in ODK Collect, pre-filled with data based on a location hierarchy. It communicates with OpenHDS Server for supervisor authentication, and for synchronizing core demographic data used for field worker authentication and pre-filling forms.
+
+#### ODK Collect
+
+The ODK Collect application is what handles all form data entry and form download/upload tasks. It is invoked by OpenHDS Tablet for certain activities, making it appear to be part of a single application. It only communicates with ODK Aggregate and has no awareness of the OpenHDS Tablet or Server applications.
+
+The following diagram outlines how the major pieces of the CIMS Bioko system are connected.
 
 ![System Diagram](http://cims-bioko.github.io/images/openhds-system-diagram.svg) 
