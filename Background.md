@@ -37,7 +37,7 @@ As you can see, the life cycle for an extended form is much simpler than a demog
 
 CIMS Bioko is comprised of multiple software applications integrated to appear as one system. The high-level structure and responsibilities of its various components are described here.
 
-![System Diagram](http://cims-bioko.github.io/images/openhds-system-diagram.svg) 
+![System Diagram](http://cims-bioko.github.io/images/cims-system-diagram.svg) 
 
 ### The Server
 
