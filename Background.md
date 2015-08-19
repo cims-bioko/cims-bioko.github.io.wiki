@@ -43,7 +43,7 @@ CIMS Bioko is comprised of multiple software applications integrated to appear a
 
 On the server-side, CIMS Bioko is made up of three pieces of software:
 
-* CIMS Server (a customize version of OpenHDS)
+* CIMS Server (a customized version of OpenHDS)
 * ODK Aggregate
 * Mirth
 
