@@ -347,6 +347,8 @@ After seeding the data, we can build and deploy OpenHDS to the local Tomcat inst
 
     # Build OpenHDS Server and deploy it to Tomcat (assumes Tomcat is still stopped)
     cd ~/OpenHDS/openhds-deployment-helpers
+    edit config/database.properties to match your database properties
+    ./save-xml-update-and-redeploy-openhds.sh
     ./update-and-redeploy-openhds.sh
 
     # Start Tomcat
