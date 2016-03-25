@@ -46,9 +46,9 @@ The openhds database serves as storage for the OpenHDS web application. For repo
 * Individual (use openhds.individual over odk_prod.INDIVIDUAL_CORE)
 * Location (use openhds.location over odk_prod.LOCATION_CORE)
 * Visit (low quality due to operational use - use openhds.visit over odk_prod.VISIT_CORE)
-* Death (uncertain of quality - use openhds.death over odk_prod.DEATH_CORE)
-* In/Out-Migration (uncertain of quality - use openhds.*migration over odk_core.*_MIGRATION_CORE)
-* Pregnancy Observation/Outcome (uncertain of quality - use openhds.pregnancy* over odk_prod.PREGNANCY_*_CORE)
+* Death (currently unused - use openhds.death over odk_prod.DEATH_CORE)
+* In/Out-Migration (currently unused - use openhds.*migration over odk_core.*_MIGRATION_CORE)
+* Pregnancy Observation/Outcome (low quality due to operational use - use openhds.pregnancy* over odk_prod.PREGNANCY_*_CORE)
 
 
 
