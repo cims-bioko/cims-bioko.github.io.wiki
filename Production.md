@@ -2,10 +2,9 @@ This article outlines information about the production installation of CIMS Biok
 
 ## Hosting
 
-The production system is currently hosted using Amazon Web Services, within the EU-WEST region since it is physically located closer to the operation in Bioko. There are currently two EC2 instances being maintained:
+The production system is currently hosted using Amazon Web Services, within the EU-WEST region since it is physically located closer to the operation in Bioko. There is currently one EC2 instance being maintained:
 
-* Mirror - Used as a utility host for staging data and production changes, IP changes
-* Production - Accessible at http://cims-bioko.org:8080, used by the field team in Bioko, Elastic (unchanging) IP
+* Production - Accessible at https://cims-bioko.org, used by the field team in Bioko, Elastic (unchanging) IP
 
 ## Configuration
 
