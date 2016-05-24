@@ -281,8 +281,6 @@ In some cases, you may need to launch the application from the command line. Be 
 
 Once you are running the application, log in with default credentials (username admin, password admin).
 
-_**Note: Mirth might hang up saying "Please wait: Loading components".  If you close the window and relaunch webstart.jnlp, it might go faster.**_
-
 #### Configure Mirth
 
 Once you have logged in using Connect Administrator, you will perform the following:
