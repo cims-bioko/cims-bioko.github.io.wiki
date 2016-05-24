@@ -312,7 +312,16 @@ Finally, we can import channel definition:
 * choose ~/OpenHDS/mirth-channels/src/main/resources/Census Events.xml
 * On the left, click Save Changes
 
-This only adds the channel definition, it does not enable it. To enable the channel definition, you need to explicitly deploy it. This is necessary when changing the channel or any of its dependencies, such as the global script or code templates.
+This only adds the channel definition, it does not enable it. You need to explicitly deploy it for the changes to take effect (which we will do later).
+
+Recent versions of mirth now require importing 'global scripts' explicitly as dependencies. I presume that this is to allow better management of the global namespace. If you're running mirth 3.4 or later, you can setup the dependency by:
+
+* Navigating to Channels->Census Events in the administrator app
+* Click the button labeled 'Set Dependen...' under 'Channel Properties'
+* Under 'Code Template Libraries' tab, check the checkbox for the library containing the 'Result Set to XML' script
+* Under 'Library Resources' tab, select 'Channel' from the tree and check the checkbox for '[Default Resource]'
+
+This should expose the `resultSetToXml` function to the channel scripts. You should then be ready to deploy the channel. This is necessary when changing the channel or any of its dependencies, such as the global script or code templates.
 
 * On the left, click Channels -> Redeploy All
 * On the left, click Dashboard -> Redeploy All
