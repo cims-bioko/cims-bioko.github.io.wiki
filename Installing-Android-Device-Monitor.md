@@ -10,6 +10,11 @@ Before you attempt to install the Android SDK, you should install the Java Devel
  * Click the filename for your operating system to start the download (jdk-8u101-windows-x64.exe for 64-bit Windows)
  * Wait for the download to complete
  * Run the downloaded executable to start installing the JDK
+ * Complete the installation wizard
+  * The default options work fine for Java SE Development Kit 8u101 (no need to change values)
+  * You do not need to complete 'Next Steps'
+
+Once you have completed this, you can continue by installing the Android SDK.
 
 ## Installing Android SDK
 
