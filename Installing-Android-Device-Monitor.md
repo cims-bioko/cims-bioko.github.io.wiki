@@ -42,6 +42,36 @@ Device Monitor is available as part of the standalone Android SDK. The following
   * Accept the license for all three packages by clicking 'Accept License' radio button
   * Click 'Install'
   * Wait for the installation to complete (this likely will take a while, SDK tools is large)
-  
-  
- 
+  * When it is finished, you can close the 'Android SDK Manager'
+
+Once you have done this, you should have everything you need to run Device Monitor. You just need to add the Android tools to your path so you can run them from the command line.
+
+## Adding Android Tools to Windows Path
+
+After you have installed the tools using the Android SDK Manager, you just need to add them to your Windows Path. This will allow you to run Android tools from the command line console (by typing commands rather than clicking icons). Just do the following:
+
+ * Press [Windows] + [Pause/Break] keys together to open system settings
+ * Click 'Advanced System Settings'
+ * In the 'Advanced' tab, click the 'Environment Variables...' button
+ * Add a user variable named 'ANDROID_HOME'
+   * Click 'New...'
+   * Type ANDROID_HOME as the variable name
+   * Type %USERPROFILE%\AppData\Local\Android\android-sdk
+ * Edit the user variable named 'Path'
+   * Double-click the list item named 'Path' (or select and click 'Edit...' button)
+   * Add %ANDROID_HOME%\tools and %ANDROID_HOME%\platform-tools to the value
+     * On Windows 10, the value is shown as separate list items (add new ones for each)
+     * Other versions of Windows may require hand-editing the path (add %ANDROID_HOME%\tools;%ANDROID_HOME%\platform-tools to the end of the existing value)
+ * Click 'Ok'
+
+Once you finish, log out of your Windows account and log back in. You should now be able to run Device Monitor (and other Android tools) from the command line as described in the next section. 
+
+Note: Carefully follow the instructions above and enter the *exact* names and values. Even a single mistake can make the difference between a working and non-working configuration.
+
+## Viewing App Logs using Device Monitor
+
+Once the SDK tools are installed and added to your Windows Path, you should be able to start Device Monitor:
+
+ * Press [Windows] + [r] keys together to open the 'Run' dialog
+ * Type 'monitor' and click 'Ok'
+ * After a brief pause, Device Monitor should start
