@@ -18,5 +18,30 @@ Once you have completed this, you can continue by installing the Android SDK.
 
 ## Installing Android SDK
 
-Device Monitor is available as part of the standalone Android SDK. 
+Device Monitor is available as part of the standalone Android SDK. The following instructions explain how to install only the pieces you need for Device Monitor to work.
 
+ * Visit https://developer.android.com/studio/index.html
+ * You will *not* be downloading Android Studio, instead click link labeled 'Download Options'
+ * Underneath 'Get just the command line tools' click the link for the Windows .exe (installer_r24.4.1-windows.exe at the time of writing)
+ * Agree to the license agreement and click the Download button
+ * Wait for the download to complete
+ * Run the downloaded executable to start installing the Android SDK
+ * Complete the installation wizard
+  * Since you installed the JDK, the installer should automatically detect it
+  * Select 'Install just for me'
+  * Keep the default installation path (C:\Users\\[user]\AppData\Local\Android\android-sdk)
+  * You can install shortcuts or not... the instructions will work either way
+  * Click 'Install' 
+  * Click 'Next'
+  * Click 'Finish' with the 'Start SDK Manager' checked
+ * Install Tools using 'Android SDK Manager'
+  * Click 'Deselect All'
+  * Expand the 'Tools' folder and select 'Android SDK Tools' and 'Android SDK Platform-tools'
+  * Expand the 'Extras' folder and select 'Google USB Driver'
+  * Click the button labeled 'Install 3 packages...'
+  * Accept the license for all three packages by clicking 'Accept License' radio button
+  * Click 'Install'
+  * Wait for the installation to complete (this likely will take a while, SDK tools is large)
+  
+  
+ 
