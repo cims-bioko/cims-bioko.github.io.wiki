@@ -93,7 +93,7 @@ Before we can setup and run the server applications, users with appropriate priv
     grant all on odk_prod.* to 'odk'@'%' identified by '???';
     grant all on mirthdb.* to 'mirthdb'@'%' identified by '???';
 
-    # If running MySQL 5.7.4-7.7.10 you may want to disable auto password expiration
+    # If running MySQL 5.7.4-5.7.10 you may want to disable auto password expiration
     alter user 'openhds'@'%' password expire never;
     alter user 'odk'@'%' password expire never;
     alter user 'mirthdb'@'%' password expire never;
