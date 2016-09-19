@@ -45,9 +45,9 @@ Afterwards, you must restart MySQL:
 
 #### Data File Per Table
 
-As described in [[Background]], the system uses the Mirth service to synchronize data between the separate server applications, making them appear to be one system. Historically, production stability issues have occurred where a poorly-configured Mirth service eventually fills the entire disk. By default MySQL stores all tables in a single data file, sharing freed space among multiple tables. After such an event, deleting records or truncating a table does not shrink the data file, making system recovery more difficult. Prior to addressing the mirth configuration, the following configuration allowed us to recover the system by allowing us to shrink the runaway table's data file and recovering the used storage.
+As described in [[Background]], the system uses the Mirth service to synchronize data between the separate server applications, making them appear to be one system. Historically, production stability issues have occurred where a poorly-configured Mirth service eventually fills the entire disk. By default MySQL stores all tables in a single data file, sharing freed space among multiple tables. After such an event, deleting records or truncating a table does not shrink the data file, making system recovery more difficult. Prior to addressing the mirth configuration, the following configuration allowed us to recover the system by allowing us to shrink the runaway table's data file and recovering the used storage. When running mirth with a proper configuration, it is entirely optional.
 
-Edit the /etc/mysql/my.cnf, enabling innodb_file_per_table under the [mysqld] section:
+To configure it, edit the /etc/mysql/my.cnf enabling innodb_file_per_table under the [mysqld] section:
 
     [mysqld]
     ...
