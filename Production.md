@@ -47,11 +47,25 @@ Once we have downloaded the zip file containing the certificates, we should just
 
 When I renewed, I didn't update anything but the host certificate. To do that, I uploaded the cert to the production server and did the following:
 
-* Shutdown Mirth service
-* Shutdown CIMS service
-* Chowned certificate file to openhds user
-* Moved certificate file to openhds home directory
-* Backed up the existing keystore
-* Imported the new cert in the keystore
-* Restarted CIMS service
-* Restarted Mirth
+```bash
+# Shutdown Mirth service
+sudo service mcservice stop
+# Shutdown CIMS service
+sudo service cims stop
+# Change ownership of certificate file to openhds user
+sudo chown openhds cims-bioko.org.zip
+# Moved certificate file to openhds home directory
+sudo mv cims-bioko.org.zip ~openhds
+# Change to openhds user
+sudo su - openhds
+# Back-up the existing keystore
+cp tomcat.keystore tomcat.keystore-orig
+# Import the new cert in the keystore
+keytool -keystore tomcat.keystore -trustcacerts -importcert -file ssl-certs/<hex-digits>.crt -alias tomcat
+# Change back to normal user
+exit
+# Restart CIMS service
+sudo service cims start
+# Restart Mirth
+sudo service mcservice start
+```
