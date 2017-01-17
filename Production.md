@@ -21,3 +21,37 @@ Backups are periodically taken in the form of EBS snapshots. They are created an
 ## Access
 
 Access to the production environment is currently managed through the AWS Management console. For access to the environment, developers should send a request through the [[developer's group|Communicating]].
+
+## Renewing/Updating SSL/TLS Certificate
+
+Once a year, the x509 certificate the production server is using for TLS/SSL expires. When this occurs, clients will no longer be able to easily connect to the server. Before the expiration date, the x509 certificate should be renewed and updated to prevent services from being interrupted. The following describes the process used as of January 17, 2017 to renew after an unexpected expired cert.
+
+### Renewing the Certificate at GoDaddy
+
+To start with, we need to have GoDaddy issue another signed certificate for cims-bioko.org. To do that, we perform the following (the site may change slightly by the time you need to do it again):
+
+* Login to godaddy.com using the account EGMCDI (Megan Perry created account)
+* Navigate to SSL certificates
+* You should see a cert for 'cims-bioko.org', click 'Options'
+* Renew the certificate for the desired duration (has been 1 year at-a-time so far)
+* Download renewed certs for 'cims-bioko.org', click 'Manage', then 'Download'
+* You will download a zip file with one or more certificate files, this is what you will need to use to update the server
+
+### Updating the Certificate in Tomcat
+
+Once we have downloaded the zip file containing the certificates, we should just be able to update the existing tomcat.keystore file with the numbered .crt file. The zip I downloaded contained three files:
+
+1. gd_bundle-g2-g1.crt - Go Daddy Certificate Bundles - G2 With Cross to G1, includes Root
+2. gdig2.crt - Go Daddy Secure Server Certificate (Intermediate Certificate) - G2
+3. &lt;hex digits&gt;.crt - the new signed cert for the renewed host (in our case, cims-bioko.org)
+
+When I renewed, I didn't update anything but the host certificate. To do that, I uploaded the cert to the production server and did the following:
+
+* Shutdown Mirth service
+* Shutdown CIMS service
+* Chowned certificate file to openhds user
+* Moved certificate file to openhds home directory
+* Backed up the existing keystore
+* Imported the new cert in the keystore
+* Restarted CIMS service
+* Restarted Mirth
