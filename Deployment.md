@@ -163,27 +163,15 @@ Edit ~/OpenHDS/openhds-tomcat/conf/context.xml so the Context entry looks like:
     <Context useHttpOnly="false">
 
 
-### Installing Development Tools
+### Installing Development Tools (Optional)
+
+Previously, development tools were required for deploying to the production environment. However, this is an extremely bad practice and is no longer the case. These are only required if you intend to make modifications to the code.
 
     # Install Git
     sudo apt-get install git
     
     # Install Maven
     sudo apt-get install maven
-
-### Installing CIMS Bioko Applications
-
-    cd ~/OpenHDS
-    git clone https://github.com/cims-bioko/openhds-server.git
-    git clone https://github.com/cims-bioko/mirth-channels.git
-    git clone https://github.com/cims-bioko/mobile-forms.git
-    git clone https://bitbucket.org/usmrgcopenhds/openhds-deployment-helpers.git
-
-#### Configure Deployment Scripts
-
-The openhds-deployment-helpers repository contains scripts for completing the installation of the CIMS Bioko system applications. Depending on how you setup your environment, you may have to configure the scripts for them to work correctly for your system.
-
-Open the openhds-deployment-helpers/openhds-env.sh script and check the various settings match your environment. If not, correct them to match your desired setup.
 
 #### Installing ODK Aggregate
 
@@ -200,10 +188,10 @@ To install ODK Aggregate over ssh, you may wish to use X forwarding using "ssh -
 * use MySQL
 * don't set up SSL certificate (for now?)
 * use port 8080
-* use IP your host name, like bioko-cims-test.rcg.usm.maine.edu
+* use IP your host name, like bioko-cims-test.example.org
 * use database credentials odk:odk
 * use database name odk_prod
-* use instance name like "Bioko CIMS test server at USM RCG"
+* use instance name like "Bioko CIMS test server"
 * give an admin username to log in with like openhds
 
 The installer simply built a configured ODKAggregate web application bundled as a Web ARchive (war). Next, we need to deploy it to our Tomcat server.
@@ -216,8 +204,6 @@ The installer simply built a configured ODKAggregate web application bundled as 
     mysql -uodk -podk -e "CREATE DATABASE odk_prod"
     
     # Restart Tomcat (if needed)
-    cd ~/OpenHDS/openhds-deployment-helpers
-    ./restart-openhds-tomcat.sh
 
 #### Upload Forms to ODK Aggregate
 
@@ -227,22 +213,14 @@ To upload the required form definitions, visit ODK Aggregate using a web browser
 
 _**Note: the first time you log in to ODKAggregate from your browser, you need to use the admin username you supplied to the  wizard.  The default password is "aggregate".  You should change this password immediately.**_
 
-To work correctly, the forms need to have values interpolated.
-
-    # Pre-process the form definitions (values need to be substituted into the forms)
-    cd ~/OpenHDS/mobile-forms
-    mvn package 
-
-_**Note: If you received the an error like “HTTP Status 400 - Form did not specify a Form ID. For information on Form ID please check the Open Data Kit FAQ” while uploading forms, ensure you ran the above command and that you selected the forms from target/classes and not src/main/resources.**_
-
-Next, we upload all of the XML files in mobile-forms/target/classes/ using the Aggregate web interface:
+We upload all of the XML files in odk-forms/ using the Aggregate web interface:
 
 * Click on the 'Form Management' tab
 * Click 'Add New Form'
-* Choose a form definition, such as ~/OpenHDS/mobile-forms/target/classes/individual.xml
+* Choose a form definition, such as ~/OpenHDS/odk-forms/individual.xml
 * Click 'Upload Form'
 
-_**Note: When uploading files, you need them on your local machine. Be sure that you have cloned the mobile-forms repository locally and have pre-processed them as described above.**_
+_**Note: When uploading files, you need them on your local machine. Be sure that you have cloned the odk-forms repository locally and have pre-processed them as described above.**_
 
 ### Installing Mirth
 
@@ -311,36 +289,26 @@ _**Note: When uploading files, you will need them on your local machine. Be sure
 
 Mirth doesn't do anything for us by default. So that mirth actually does something, we need to add a channel definition that tells Mirth how to bridge ODK and OpenHDS.
 
-The first step is to install a global script that contains configuration for the channel definition we will add later: 
+The first step is to import a starting configuration and change it for your environment: 
 
-* On the left, click Channels -> Edit Global Scripts -> Import Scripts
-* choose ~/OpenHDS/mirth-channels/src/main/resources/global-scripts.xml
-* On the left, click Save Scripts
-
-_**Note: You may have to edit the script after saving to reflect any alternative passwords you used, such as for the mirth_odk MySQL user.**_
+* On the left, click Settings -> Configuration Map -> Import Map
+* Choose ~/OpenHDS/mirth-channels/configuration.properties
+* Click 'Open'
+* Modify the imported values to match your environment
 
 Next we add a code template that adds a function. The channel definition we add next references this function to converting a database records to XML:
 
-* On the left, click Channels -> Edit Code Templates -> Import Code Templates -> 
-* choose ~/OpenHDS/mirth-channels/src/main/resources/code-templates.xml
-* On the left, click Save Templates
+* On the left, click Channels -> Edit Code Templates -> Import Libraries
+* Choose ~/OpenHDS/mirth-channels/Library.xml
+* Click 'Open'
 
-Finally, we can import channel definition:
+Finally, import channel definition:
 
 * On the left, click Channels -> Import Channel
-* choose ~/OpenHDS/mirth-channels/src/main/resources/Census Events.xml
-* On the left, click Save Changes
+* Choose ~/OpenHDS/mirth-channels/Census Events.xml
+* Click 'Open'
 
 This only adds the channel definition, it does not enable it. You need to explicitly deploy it for the changes to take effect (which we will do later).
-
-Recent versions of mirth now require importing 'global scripts' explicitly as dependencies. I presume that this is to allow better management of the global namespace. If you're running mirth 3.4 or later, you can setup the dependency by:
-
-* Navigating to Channels->Census Events in the administrator app
-* Click the button labeled 'Set Dependen...' under 'Channel Properties'
-* Under 'Code Template Libraries' tab, check the checkbox for the library containing the 'Result Set to XML' script
-* Under 'Library Resources' tab, select 'Channel' from the tree and check the checkbox for '[Default Resource]'
-
-This should expose the `resultSetToXml` function to the channel scripts. You should then be ready to deploy the channel. This is necessary when changing the channel or any of its dependencies, such as the global script or code templates.
 
 * On the left, click Channels -> Redeploy All
 * On the left, click Dashboard -> Redeploy All
