@@ -142,6 +142,20 @@ Edit ~/OpenHDS/openhds-tomcat/conf/server.xml and change the Connector configura
                compressableMimeType="application/xml"
                useSendfile="false" ... />
 
+#### Mirth HTTP 1.1 Keep-alive Workaround
+
+If you run a version of Mirth Connect that is affected by [MIRTH-3962](http://www.mirthcorp.com/community/issues/browse/MIRTH-3962) and can not upgrade, you can work around the issue by enabling a separate HTTP connector that disables HTTP keep-alive and reconfigure the Mirth channel to use that instead. 
+
+Edit ~/OpenHDS/openhds-tomcat/conf/server.xml and change the Connector configuration to include the following:
+
+    <!-- a separate thread pool only for mirth-related http requests -->
+    <Executor name="utility" namePrefix="util-http-" maxThreads="5" minSpareThreads="2"/>
+    
+    <!-- a separate connector configured to work around MIRTH-3962 -->
+    <Connector executor="utility" port="8888" protocol="HTTP/1.1" maxKeepAliveRequests="1" />
+
+Once this is configured, you can update the mirth channel destinations to point to port 8888.
+
 #### Allow ODK Aggregate to Access Session Cookies
 
 Edit ~/OpenHDS/openhds-tomcat/conf/context.xml so the Context entry looks like:
