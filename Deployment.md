@@ -328,7 +328,7 @@ First, we configure mirth to automatically prune data older than a month:
 
 ### Install OpenHDS
 
-Before we can run OpenHDS we need to populate the database with an initial dataset:
+Before we can run OpenHDS we need to populate the database with an initial dataset. Note that this is only necessary in versions earlier than 2.6.
 
     # Stop Tomcat
     cd ~/OpenHDS/openhds-deployment-helpers
