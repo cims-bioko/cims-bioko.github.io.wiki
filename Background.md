@@ -1,4 +1,4 @@
-The following is a general overview of the CIMS Bioko system. It is intended as a brief introduction to the system, its function and its high-level structure. It is not intended as a comprehensive usage or development guide, but to provide the necessary background for understanding them.
+This article is intended as a brief introduction to the system, its function and its high-level structure. It is not meant to be a comprehensive usage or development guide. It is meant only to provide the necessary background for understanding the fundamentals of the system.
 
 ## Purpose
 
