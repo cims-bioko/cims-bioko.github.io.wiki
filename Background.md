@@ -2,11 +2,16 @@ This article is intended as a brief introduction to the system, its function, an
 
 ## Purpose
 
-What is the CIMS for? Currently, the CIMS is a suite of modified, extended and integrated software packages to effectively allow field workers to collect data on Android-based tablets without internet connections. Collected data is ultimately submitted to a server, where it is transformed and loaded into relational database tables, where each form is converted into one or more database records. These records are then used by the team for a variety of purposes depending on the campaign. Currently, the data is used mostly for reporting. However, in the future, the data will likely be used as input into automated communication with members of the population.
+What is the CIMS for? It is a collection of tools that attempt to streamline collecting data concerning households and individuals using Android-based tablets that may have unreliable Internet connectivity.
 
 ## Data Concepts
 
-The system is built around two distinct sets of information: demographic and extended data. Currently, these two data sets are treated very differently by the system. Core demographic data is information about who is living where for how long and their relationships; it comprises the basic demographics of the region. It is collected, much like extended data, by field workers using specific forms on the tablet. However, unlike extended data, the core demographic forms undergo post-processing to create a structured database that is synchronized back to tablets to support subsequent data entry. In contrast, extended data forms do not undergo any post-processing on submission. They can not effect the basic demographic information, but may use demographic data during data entry.
+The system is built around two distinct sets of information: demographic and extended data. These two data sets are treated very differently by the system. Demographic data is information about who (individuals) is living where (households) and their relationships; it comprises the basic demographics of the region. It is collected by field workers using specific forms on the tablet, as is the extending data. However, unlike extended data, the demographic forms undergo a post-processing procedure to create records in a structured database that is subsequently synchronized back to tablets to aid subsequent data entry. Extended data forms can, but do not necessarily, undergo post-processing. 
+
+Examples of both types of forms:
+
+* Demographic: location, individual (submissions are processed to create records for subsequent data entry)
+* Extended: vaccination (submissions only include identifiers that attach them to demographic entities)
 
 ## Data Collection Life Cycle
 
