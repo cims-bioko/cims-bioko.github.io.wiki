@@ -17,9 +17,28 @@ Describing the flow from left-to-right:
 3. Once they have Internet connectivity, fieldworkers upload the collected forms to the server.
 4. Lastly, uploaded data is downloaded from the server in order to track progress or build custom reports for decision support.
 
-## Data Concepts
+## Concepts
 
-The system is built around two types of data, demographic and extended data. These two data sets are treated very differently by the system. Demographic data is information about who (individuals) is living where (households) and their relationships; it comprises the basic demographics of the region. It is collected by field workers using specific forms on the tablet, as is the extending data. However, unlike extended data, the demographic forms undergo a post-processing procedure to create records in a structured database that is subsequently synchronized back to tablets to aid subsequent data entry. Extended data forms can, but do not necessarily, undergo post-processing. 
+The CIMS leverages tools from the open source data collection system Open Data Kit (ODK) to perform its functions. Due to this choice, the system has some significant limitations. To understand and work around these limitations, it is helpful to understand some basic concepts. 
+
+### Forms
+
+In ODK, forms are files that define the structure, behavior, and language of a survey session. It is used by the data collection interface, ODK Collect, as a template to generate *form instances*, which are filled out by the data collector during a survey session.
+
+### Form Instances
+
+A form instance is the basic unit of data collection in ODK. Each instance corresponds to a survey session with a data collector. Each instance is a file containing answers to questions defined in the form definition. They contain no information about the questions asked. Due to this, form instances are only comprehensible when accompanied by the information in the original form definition.
+
+### Limitations
+
+Forms define the structure of a survey. Instances only include answers to survey questions defined in the original form definition. This means that changing a form definition after instances have been collected based on a previous version of a form can change, or make invalid, the interpretation of previously collected instances.
+
+* Forms, once deployed, are assumed to be unchangeable.
+* Form instances, once submitted, are assumed to be unchangeable.
+* As long as changes to a form will not change the interpretation of existing form instances, they can be deployed as another distinct *version* of the form. An example of such a change is fixing spelling mistakes in question prompt.
+* If changes to a form will change interpretation of existing form instances, the form identifier should be changed, essentially making it a distinct from the original.
+
+Because of this choice, around two types of data, demographic and extended data. These two data sets are treated very differently by the system. Demographic data is information about who (individuals) is living where (households) and their relationships; it comprises the basic demographics of the region. It is collected by field workers using specific forms on the tablet, as is the extending data. However, unlike extended data, the demographic forms undergo a post-processing procedure to create records in a structured database that is subsequently synchronized back to tablets to aid subsequent data entry. Extended data forms can, but do not necessarily, undergo post-processing. 
 
 Examples of both types of forms:
 
