@@ -4,6 +4,19 @@ This article is intended as a brief introduction to the system, its function, an
 
 The Campaign Information Management System (CIMS) is a collection of tools to facilitate offline data collection concerning households and individuals.
 
+## Basic Usage
+
+The following diagram shows a simplified work flow using the system.
+
+![System Diagram](http://cims-bioko.github.io/images/cims-basic-flow.svg)
+
+Describing the flow from left-to-right: 
+
+1. A form capable of collecting information about a campaign or intervention is designed and uploaded to the CIMS server.
+2. The form is downloaded by fieldworkers using the CIMS tablet software. They use it to collect information in the field where they may not have Internet access.
+3. Once they have Internet connectivity, fieldworkers upload the collected forms to the server.
+4. Lastly, uploaded data is downloaded from the server in order to track progress or build custom reports for decision support.
+
 ## Data Concepts
 
 The system is built around two types of data, demographic and extended data. These two data sets are treated very differently by the system. Demographic data is information about who (individuals) is living where (households) and their relationships; it comprises the basic demographics of the region. It is collected by field workers using specific forms on the tablet, as is the extending data. However, unlike extended data, the demographic forms undergo a post-processing procedure to create records in a structured database that is subsequently synchronized back to tablets to aid subsequent data entry. Extended data forms can, but do not necessarily, undergo post-processing. 
