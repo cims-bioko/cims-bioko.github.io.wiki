@@ -2,7 +2,7 @@ This article is intended as a brief introduction to the system, its function, an
 
 ## Purpose
 
-What is the CIMS for? It is a collection of tools that attempt to streamline collecting data concerning households and individuals using Android-based tablets that may have unreliable Internet connectivity.
+The Campaign Information Management System (CIMS) is a collection of tools to streamline data collection concerning households and individuals using Android-based tablets with possibly unreliable Internet connectivity.
 
 ## Data Concepts
 
