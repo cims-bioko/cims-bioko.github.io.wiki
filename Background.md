@@ -36,7 +36,7 @@ Forms define the structure of a survey. Instances only include answers to survey
 * Forms, once deployed, are assumed to be unchangeable.
 * Form instances, once submitted, are assumed to be unchangeable.
 * As long as changes to a form will not change the interpretation of existing form instances, they can be deployed as another distinct *version* of the form. An example of such a change is fixing spelling mistakes in question prompt.
-* If changes to a form will change interpretation of existing form instances, the form identifier should be changed, essentially making it a distinct from the original.
+* If changes to a form will change interpretation of existing form instances, the form identifier should be changed, essentially making it a distinct form.
 
 Because of this choice, around two types of data, demographic and extended data. These two data sets are treated very differently by the system. Demographic data is information about who (individuals) is living where (households) and their relationships; it comprises the basic demographics of the region. It is collected by field workers using specific forms on the tablet, as is the extending data. However, unlike extended data, the demographic forms undergo a post-processing procedure to create records in a structured database that is subsequently synchronized back to tablets to aid subsequent data entry. Extended data forms can, but do not necessarily, undergo post-processing. 
 
