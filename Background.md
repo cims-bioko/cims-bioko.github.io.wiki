@@ -29,32 +29,42 @@ In ODK, forms are files that define the structure, behavior, and language of a s
 
 A form instance is the basic unit of data collection in ODK. Each instance corresponds to a survey session with a data collector. Each instance is a file containing answers to questions defined in the form definition. They contain no information about the questions asked. Due to this, form instances are only comprehensible when accompanied by the information in the original form definition.
 
-### Limitations
+### How they fit together
 
 Forms define the structure of a survey. Instances only include answers to survey questions defined in the original form definition. This means that changing a form definition after instances have been collected based on a previous version of a form can change, or make invalid, the interpretation of previously collected instances.
 
-* Forms, once deployed, are assumed to be unchangeable.
-* Form instances, once submitted, are assumed to be unchangeable.
-* As long as changes to a form will not change the interpretation of existing form instances, they can be deployed as another distinct *version* of the form. An example of such a change is fixing spelling mistakes in question prompt.
-* If changes to a form will change interpretation of existing form instances, the form identifier should be changed, essentially making it a distinct form.
-* Because form instances are unchangeable, using an instance to directly represent real-world entities over time is not possible in general.
+This leads to the following general rules when dealing with ODK forms and form instances:
+
+* Forms, once deployed, are unchangeable.
+* Form instances, once submitted, are unchangeable.
+* As long as changes to a form will not change the interpretation of existing form instances, they can be deployed as another version of the form. An example of such a change is fixing spelling mistakes in question prompt.
+* If changes to a form will change interpretation of existing form instances, the form identifier should be changed, making it a separate form from the original.
+* Because form instances are unchangeable, using an instance to directly represent real-world entities over time is not possible.
+
+This last limitation presents significant challenges to achieving the purpose of the CIMS, since it attempts to represent real-world entities over time.
 
 ## CIMS Concepts
 
-## Households
+In the simplest of terms, the most important functionality the CIMS adds on top of ODK is the ability to easily collect information about real-world entities, like households and individuals, over time. The following outlines some fundamental CIMS concepts:
 
-## Individuals
+### Entities
 
-## Users
+In contrast to ODK's forms, the CIMS maintains a database of real-world entities over time. Of these, are:
 
-## Fieldworkers
+* Hierarchy: a geo-political hierarchy, represented as a tree, under which households are located
+* Households: geo-located locations where individuals may reside
+* Individuals: humans that may or may not be traceable back to a household
+* Users: represent users with the ability to interact with the CIMS server
+* Fieldworkers: represent fieldworkers with the ability to collect data using the tablet
 
-In the CIMS, there are two types of data: demographic and extended data. These two data sets are treated very differently by the system. Demographic data is information about who (individuals) is living where (households) and their relationships; it comprises the basic demographics of the region. It is collected by field workers using specific forms on the tablet, as is the extending data. However, unlike extended data, the demographic forms undergo a post-processing procedure to create records in a structured database that is subsequently synchronized back to tablets to aid subsequent data entry. Extended data forms can, but do not necessarily, undergo post-processing. 
+### Form Types
+
+In the CIMS, there are two types of ODK forms: demographic and extended. These two types are treated very differently by the system. Demographic forms capture information about who (individuals) is living where (households) and their relationships; they capture a snapshot of the basic demographic makeup of the region. They are collected by field workers using dedicated forms on the tablet, much like extended forms. However, unlike extended forms, demographic forms include key pieces of information necessary for creating and/or maintaining CIMS entities. Upon submission, they undergo a critical post-processing procedure that translates forms into database operations on a structured database. This database is subsequently synchronized back to tablets to enable subsequent data entry based on tracked entities. Extended forms can, but do not necessarily, have associated a post-processing procedure. Typically, these forms are anchored to, or are injected with information from, a tracked entity rather than creating or manipulating them.
 
 Examples of both types of forms:
 
-* Demographic: location, individual (submissions are processed to create records for subsequent data entry)
-* Extended: vaccination (submissions only include identifiers that attach them to demographic entities)
+* Demographic: location, individual, hierarchy (submissions are processed to create records for subsequent data entry)
+* Extended: vaccination (submissions only include identifiers from a demographic entity, in this case, individuals)
 
 ## Data Collection Life Cycle
 
