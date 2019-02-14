@@ -19,11 +19,11 @@ Describing the flow from left-to-right:
 
 ## ODK Concepts
 
-The CIMS leverages tools from the open source data collection system Open Data Kit (ODK) to perform its functions. Due to this choice, the system has some significant limitations. To understand and work around these limitations, it is helpful to understand some basic concepts. 
+The CIMS leverages tools from the open source data collection system Open Data Kit (ODK) to perform its functions. Due to this choice, the system has some significant limitations. To understand and work around these limitations, it is helpful to understand some basic ODK concepts. 
 
 ### Forms
 
-In ODK, forms are files that define the structure, behavior, and language of a survey session. It is used by the data collection interface, ODK Collect, as a template to generate *form instances*, which are filled out by the data collector during a survey session.
+In ODK, forms are files that define the structure, behavior, and language of a survey. It is used by the data collection interface, ODK Collect, as a template to generate *form instances*, which are filled out by the data collector during a survey session.
 
 ### Form Instances
 
