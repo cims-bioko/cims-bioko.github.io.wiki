@@ -64,17 +64,17 @@ Examples of both types of forms:
 * Demographic: location, individual, hierarchy (submissions are processed to create records for subsequent data entry)
 * Extended: vaccination visit (submissions only include identifiers from a demographic entity, in this case, individuals)
 
-## Data Collection Life Cycle
+## Form Life Cycle
 
-The typical life cycle of a form depends on whether it a core demographic form or an extended form. The following attempts to outline the process for each.
+The typical life cycle of a form depends on whether it a demographic form or an extended form. The following attempts to outline a typical process for each.
 
-### Core Demographic Form
+### Demographic Forms
 
-Core demographic forms are tightly coupled to the nearly the entire CIMS system. Because of this fact, changing the demographic forms will likely require changes to nearly every module of the system. The typical life cycle of a demographic form is as follows:
+Demographic forms are tightly coupled to the CIMS system. Because of this fact, changing the demographic forms often require changes to nearly every piece of the system (server, mobile app). The typical life cycle of a demographic form instance is as follows:
 
-1. A form instance is created on the tablet, possibly related to or pre-filled using local demographic data
+1. A form instance is created on the tablet, possibly pre-filled using tablet-local entity data
 2. The created instance is submitted to the server, creating a database record
-3. The record is picked up by the Mirth service which delivers it to the demographic surveillance component (CIMS Server)
+3. The record is identified and processed by the form processing service
 4. The record is validated, processed and ultimately incorporated into the core demographic data
 5. Periodically, an administrator runs a task on the demographic surveillance system that converts all demographic data into a format usable to synchronize with the tablets
 6. Periodically, a field worker with supervisor access runs a synchronization process on the tablet to update its local demographic database
