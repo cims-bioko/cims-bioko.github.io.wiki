@@ -55,7 +55,7 @@ In contrast to ODK's forms, the CIMS maintains a database of real-world entities
 * Users: represent people with the ability to interact with the CIMS server
 * Fieldworkers: represent people with the ability to collect data using the tablet
 
-### Form Types
+### Demographic and Extended Forms
 
 In the CIMS, there are two types of ODK forms: demographic and extended. Demographic forms capture information about who (individuals) is living where (households) and some simple relationships; they are used to capture a snapshot of the basic demographic makeup of the region. They are collected by fieldworkers using dedicated forms on the tablet, much like extended forms. However, unlike extended forms, demographic forms include key pieces of information necessary for creating and/or maintaining CIMS entities. Upon submission, they undergo critical post-processing procedures that translate forms into database operations to maintain a structured database. This database is subsequently synchronized back to tablets to support subsequent data entry based on the entire population of entities. Extended forms are more loosely connected to the system. They can, but do not necessarily, have associated post-processing procedures. Generally speaking, they do not assume the responsibility of managing the tracked entities. Instead, these forms are anchored to, or are injected with, information from a tracked entity rather than creating or manipulating them.
 
