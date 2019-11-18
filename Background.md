@@ -1,4 +1,4 @@
-This article is intended as a brief introduction to the system, its function, and its high-level structure. It is not meant to be a comprehensive usage or development guide. It is meant only to provide the necessary background for understanding the fundamentals of the system.
+This article is intended as a brief introduction to the system. It is not meant to be a comprehensive usage or development guide. Understanding the concepts here will allow you to understand more focused technical discussions or documentation.
 
 ## Purpose
 
