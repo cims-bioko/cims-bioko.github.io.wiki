@@ -2,7 +2,7 @@ This article is intended as a brief introduction to the system. It is not meant 
 
 ## Purpose
 
-The Campaign Information Management System (CIMS) is a collection of tools to facilitate offline data collection concerning households and individuals.
+The Campaign Information Management System (CIMS) is a collection of tools originally developed to serve Medical Care Development's Bioko Island Malaria Control and Equatorial Guinea Malaria Vaccine projects in Malabo, Equatorial Guinea.
 
 ## Basic Usage
 
