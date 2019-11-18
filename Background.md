@@ -2,7 +2,7 @@ This article is intended as a brief introduction to the system. It is not meant 
 
 ## Purpose
 
-The Campaign Information Management System (CIMS) is a collection of tools originally developed to serve Medical Care Development's Bioko Island Malaria Control and Equatorial Guinea Malaria Vaccine projects in Malabo, Equatorial Guinea. It continues to be used there for the successor project, the Bioko Island Malaria Elimination Program. The system is employed as a means to collect information about all households and individuals on the island for multiple simultaneous campaigns across functional units, such as entomology, malaria control, spatial mapping operations, etc. It allows fieldworkers to collect this information realiably using mobile computing devices without constant network connectivity.
+The Campaign Information Management System (CIMS) is a collection of tools originally developed to serve Medical Care Development's Bioko Island Malaria Control and Equatorial Guinea Malaria Vaccine projects in Malabo, Equatorial Guinea. It continues to be used there for the successor project, the Bioko Island Malaria Elimination Program. The system is employed as a means to collect information about all households and individuals on the island. It is used for multiple simultaneous campaigns across functional units such as entomology, indoor residual spraying, spatial mapping, etc. It provides fieldworkers a functional tool to collect this information accurately and realiably using mobile computing devices without constant network connectivity.
 
 ## Basic Usage
 
