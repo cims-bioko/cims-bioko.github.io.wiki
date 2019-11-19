@@ -33,7 +33,7 @@ A form instance is the basic unit of data collection in ODK. Each instance corre
 
 Forms define the structure of a survey. Instances are survey data generated using that template and filled-out by a data collector and can only be fully interpreted along with the form. While not obvious, that instances are not self-describing means that changing a form after instances have been created from it can and will change the meaning and interpretation of data already collected. For these reasons, and some more technical one, using ODK for long-term data storage comes with the following "rules":
 
-* Forms, once deployed, are unchangeable with limited exceptions.
+* Forms, once deployed, are unchangeable with a few limited exceptions.
 * Form instances, once submitted, are unchangeable.
 * As long as changes to a form will not change the interpretation of existing form instances, the updated form can be deployed as another version of the same form. Fixing spelling mistakes in question prompt, for example.
 * If changes to a form will change interpretation of existing form instances, the form identifier should be changed and the form deployed separately, essentially making it a separate form altogether.
