@@ -48,11 +48,13 @@ To be able to easily track real-world entities like individuals and locations ov
 
 In contrast to ODK's forms, the CIMS maintains a database of real-world entities over time. The most important are:
 
-* Hierarchy: a geo-political hierarchy, represented as a tree, under which households are located
-* Households: geo-located locations where individuals may reside
+* Hierarchy: a geo-political and/or spatial hierarchy, represented as a tree, under which households are located
+* Households: geo-located locations where individuals are located
 * Individuals: humans that may, or may not, be traceable back to a household
 * Users: represent people with the ability to interact with the CIMS server
-* Fieldworkers: represent people with the ability to collect data using the tablet
+* Devices: shared mobile device with which one or more fieldworkers are able to collect data
+* Fieldworkers: represent people with the ability to collect data
+* Campaign: A uniquely named intervention. Associated with it are the forms and behavior necessary to carry out the data collection.
 
 ### Demographic and Extended Forms
 
