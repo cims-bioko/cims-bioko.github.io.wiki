@@ -19,27 +19,26 @@ Describing the flow from left-to-right:
 
 ## ODK Concepts
 
-The CIMS leverages tools from the open source data collection system Open Data Kit (ODK) to perform its functions. Due to this choice, the system has some significant limitations. To understand and work around these limitations, it is helpful to understand some basic ODK concepts. 
+The CIMS leverages software and concepts from the open source data collection system Open Data Kit (ODK). This choice is both a strength and a weakness. While the tools are well-known and the user interfaces simple enough for many users to comprehend the data collection process, the system has some significant limitations. Understanding these limitations is important to allow you to work with the system and not against it. First, let's introduce some basic ODK concepts. 
 
 ### Forms
 
-In ODK, forms are files that define the structure, behavior, and language of a survey. It is used by the data collection application, ODK Collect, as a template to generate *form instances*, which are filled out by the data collector during a survey session.
+In ODK, forms are files that define the structure, behavior, and language(s) of a survey or questionaire. It is used by the Android-based data collection application, ODK Collect, as a template to generate *form instances*. Form instances are actually what is filled-out by the data collector during a survey session.
 
 ### Form Instances
 
-A form instance is the basic unit of data collection in ODK. Each instance corresponds to a survey session with a data collector and is a file containing answers to questions defined in the form definition. Form instances contain no information about the questions asked and, as a result, form instances are only comprehensible when interpreted with the context of the original form definition.
+A form instance is the basic unit of data collection in ODK. Each instance corresponds to a survey session with a data collector. It is a file containing answers to questions defined in the form definition. Form instances contain no information about the questions asked and, as a result, form instances are only comprehensible when interpreted in the context of the original form definition. For instance, multiple select questions will not use thier human-readable labels like "Captured" or "Not captpured" and rather could contain values like '1' or '2' meaning the same thing.
 
-### Putting it together
+### Consequences
 
-Forms define the structure of a survey. Instances are data conforming to that structure. This means changing a form  after instances have been created based on it can change the interpretation of, or even invalidated, data already collected. For these reasons, ODK tends to enforce the following conventions:
+Forms define the structure of a survey. Instances are survey data generated using that template and filled-out by a data collector and can only be fully interpreted along with the form. While not obvious, that instances are not self-describing means that changing a form after instances have been created from it can and will change the meaning and interpretation of data already collected. For these reasons, and some more technical one, using ODK for long-term data storage comes with the following "rules":
 
-* Forms, once deployed, are unchangeable.
+* Forms, once deployed, are unchangeable with limited exceptions.
 * Form instances, once submitted, are unchangeable.
 * As long as changes to a form will not change the interpretation of existing form instances, the updated form can be deployed as another version of the same form. Fixing spelling mistakes in question prompt, for example.
 * If changes to a form will change interpretation of existing form instances, the form identifier should be changed and the form deployed separately, essentially making it a separate form altogether.
-* Because form instances are unchangeable, using an instance to directly represent real-world entities over time is not possible.
 
-This last limitation presents significant challenges to achieving the purpose of the CIMS, since it attempts to represent real-world entities over time.
+With these rules in mind, it should be apparent that form instances are effectively unchangeable, using an instance to directly represent real-world entities that change over time is generally not possible with a reasonable amount of effort. This limitation represents the most significant challenge to achieving the purpose of the CIMS, since it attempts to represent real-world entities, currently individual and location, over time. 
 
 ## CIMS Concepts
 
