@@ -29,7 +29,7 @@ In ODK, forms are files that define the structure, behavior, and language(s) of 
 
 A form instance is the basic unit of data collection in ODK. Each instance corresponds to a survey session with a data collector. It is a file containing answers to questions defined in the form definition. Form instances contain no information about the questions asked and, as a result, form instances are only comprehensible when interpreted in the context of the original form definition. For instance, multiple select questions will not use thier human-readable labels like "Captured" or "Not captpured" and rather could contain values like '1' or '2' meaning the same thing.
 
-### Consequences
+### Consequences of using ODK
 
 Forms define the structure of a survey. Instances are survey data generated using that template and filled-out by a data collector and can only be fully interpreted along with the form. While not obvious, that instances are not self-describing means that changing a form after instances have been created from it can and will change the meaning and interpretation of data already collected. For these reasons, and some more technical one, using ODK for long-term data storage comes with the following "rules":
 
@@ -42,7 +42,7 @@ So, due to form instances being effectively unchangeable, using them to directly
 
 ## CIMS Concepts
 
-On top of ODK, CIMS adds the ability to more easily collect information about real-world entities, such as households and individuals, over time.
+To be able to easily track real-world entities like individuals and locations over time, ODK is not enough. While its ease of use and features are great for taking surveys, it really does not work very well for this case, at least until it introduces such features in the future. The CIMS adds the necessary facilities to allow for tracking individuals and locations and performing follow-up on them without an active Internet connection. It can also handle data sets at a data scale that can serve the entire population of Bioko Island (the area it  serves). It also allows for additional subsequent data collection campaigns using that data. The following are some of the important concepts in the CIMS.
 
 ### Entities
 
