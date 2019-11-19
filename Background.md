@@ -38,7 +38,7 @@ Forms define the structure of a survey. Instances are survey data generated usin
 * As long as changes to a form will not change the interpretation of existing form instances, the updated form can be deployed as another version of the same form. Fixing spelling mistakes in question prompt, for example.
 * If changes to a form will change interpretation of existing form instances, the form identifier should be changed and the form deployed separately, essentially making it a separate form altogether.
 
-With these rules in mind, it should be apparent that form instances are effectively unchangeable, using an instance to directly represent real-world entities that change over time is generally not possible with a reasonable amount of effort. This limitation represents the most significant challenge to achieving the purpose of the CIMS, since it attempts to represent real-world entities, currently individual and location, over time. 
+So, due to form instances being effectively unchangeable, using them to directly represent real-world entities that change over time is generally not possible without an reasonable amount of effort. Since a major purpose of the CIMS is to capture data on real-world entities like location and individual, using ODK as its primary data collection interface presents an obvious challenge.
 
 ## CIMS Concepts
 
