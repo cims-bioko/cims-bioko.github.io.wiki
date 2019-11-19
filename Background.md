@@ -42,7 +42,7 @@ So, due to form instances being effectively unchangeable, using them to directly
 
 ## CIMS Concepts
 
-On top of ODK, CIMS adds the ability to easily collect information about real-world entities, like households and individuals, over time. To understand how both systems compare and contrast, here are the fundamental CIMS concepts:
+On top of ODK, CIMS adds the ability to more easily collect information about real-world entities, such as households and individuals, over time.
 
 ### Entities
 
