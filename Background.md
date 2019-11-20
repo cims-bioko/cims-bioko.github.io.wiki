@@ -46,15 +46,20 @@ To be able to easily track real-world entities like individuals and locations ov
 
 ### Entities
 
-In contrast to ODK's forms, the CIMS maintains a database of real-world entities over time. The most important are:
+In contrast to ODK's forms, the CIMS maintains a database of real-world entities. The most important are:
 
-* Hierarchy: an organizational hierarchy represented as a tree, under which households are located
+* Hierarchy: an organizational hierarchy, under which households are located
 * Households: geo-locatable locations where individuals reside
 * Individuals: people traceable back to a household
+
+The above entities are typically created and updated using ODK and are effectively the user's data. The following entities are also represented in the system and are present to define and manage the operation of the system.
+
 * Users: people that will interact with the CIMS server without using the mobile client
 * Devices: a mobile data colection device possibly shared by one or more fieldworkers to collect data
 * Fieldworkers: people with the ability to collect data on a mobile device
 * Campaign: A uniquely-named intervention. It encapsulates all the users, devices, fieldworkers, forms, and behavior required to deploy a campaign using the system.
+
+These are typically created and managed using the CIMS server web application, and are not usually affected by ODK form submissions. In addition to these, the system also manages data for ODK forms and form instances (though they are called "form submissions" in the CIMS).
 
 ### Demographic and Extended Forms
 
