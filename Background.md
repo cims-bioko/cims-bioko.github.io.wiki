@@ -59,7 +59,7 @@ The above entities are typically created and updated using ODK and are effective
 * Fieldworkers: people with the ability to collect data on a mobile device
 * Campaign: A uniquely-named intervention. It encapsulates all the users, devices, fieldworkers, forms, and behavior required to deploy a campaign using the system.
 
-These are typically created and managed using the CIMS server web application, and are not usually affected by ODK form submissions. In addition to these, the system also manages data for ODK forms and form instances (though they are called "form submissions" in the CIMS).
+These are typically created and managed using the CIMS server web application, and are not usually affected by ODK form submissions. In addition to these, the system also manages data for ODK forms and form instances (called "form submissions" in the CIMS).
 
 ### Demographic and Extended Forms
 
