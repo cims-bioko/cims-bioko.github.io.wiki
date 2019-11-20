@@ -52,7 +52,7 @@ In contrast to ODK's forms, the CIMS maintains a database of real-world entities
 * Households: geo-locatable locations where individuals reside
 * Individuals: people traceable back to a household
 
-The above entities are typically created and updated using ODK and are effectively the user's data. The following entities are also represented in the system and are present to define and manage the operation of the system.
+The above entities are typically created and updated using ODK and are effectively the user's data. The following entities are also represented in the system. They define the details necessary for the operation of the data collection system.
 
 * Users: people that will interact with the CIMS server without using the mobile client
 * Devices: a mobile data colection device possibly shared by one or more fieldworkers to collect data
