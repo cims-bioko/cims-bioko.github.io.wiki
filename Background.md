@@ -31,7 +31,7 @@ A form instance is the basic unit of data collection in ODK. Each instance corre
 
 ### Consequences of using ODK
 
-Forms define the structure of a survey. Instances are survey data generated using that template and filled-out by a data collector and can only be fully interpreted along with the form. While not obvious, that instances are not self-describing means that changing a form after instances have been created from it can and will change the meaning and interpretation of data already collected. For these reasons, and some more technical one, using ODK for long-term data storage comes with the following "rules":
+Forms define the structure of a survey. Instances are survey data generated using that template and filled-out by a data collector and can only be fully interpreted along with the form. While not obvious, that instance data is dependendent on the form means that changing a form after instances have been created from it can and will change the meaning and interpretation of data already collected. For these reasons, and some more technical ones, using ODK for long-term data storage comes with the following rules or conventions:
 
 * Forms, once deployed, are unchangeable with a few limited exceptions.
 * Form instances, once submitted, are unchangeable.
@@ -42,19 +42,19 @@ So, due to form instances being effectively unchangeable, using them to directly
 
 ## CIMS Concepts
 
-To be able to easily track real-world entities like individuals and locations over time, ODK is not enough. While its ease of use and features are great for taking surveys, it really does not work very well for this case, at least until it introduces such features in the future. The CIMS adds the necessary facilities to allow for tracking individuals and locations and performing follow-up on them without an active Internet connection. It can also handle data sets at a data scale that can serve the entire population of Bioko Island (the area it  serves). It also allows for additional subsequent data collection campaigns using that data. The following are some of the important concepts in the CIMS.
+To be able to easily track real-world entities like individuals and locations over time, ODK is not enough. While its ease of use and features for form development are great for taking surveys, it really does not work very well for this case currently. The CIMS essentially adds the necessary facilities around ODK to allow for tracking individuals and locations and performing follow-up on them without an active Internet connection. It can handle sizable data sets that are fully available offline on each mobile device. For example, it is used to take a census of all people and buildings of Bioko Island, Equatorial Guinea. The following are some important concepts in the CIMS.
 
 ### Entities
 
 In contrast to ODK's forms, the CIMS maintains a database of real-world entities over time. The most important are:
 
-* Hierarchy: a geo-political and/or spatial hierarchy, represented as a tree, under which households are located
-* Households: geo-located locations where individuals are located
-* Individuals: humans that may, or may not, be traceable back to a household
-* Users: represent people with the ability to interact with the CIMS server
-* Devices: shared mobile device with which one or more fieldworkers are able to collect data
-* Fieldworkers: represent people with the ability to collect data
-* Campaign: A uniquely named intervention. Associated with it are the forms and behavior necessary to carry out the data collection.
+* Hierarchy: an organizational hierarchy represented as a tree, under which households are located
+* Households: geo-locatable locations where individuals reside
+* Individuals: people traceable back to a household
+* Users: people that will interact with the CIMS server without using the mobile client
+* Devices: a mobile data colection device possibly shared by one or more fieldworkers to collect data
+* Fieldworkers: people with the ability to collect data on a mobile device
+* Campaign: A uniquely-named intervention. It encapsulates all the users, devices, fieldworkers, forms, and behavior required to deploy a campaign using the system.
 
 ### Demographic and Extended Forms
 
