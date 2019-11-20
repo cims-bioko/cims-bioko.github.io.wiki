@@ -44,7 +44,7 @@ So, due to form instances being effectively unchangeable, using them to directly
 
 To be able to easily track real-world entities like individuals and locations over time, ODK is not enough. While its ease of use and features for form development are great for taking surveys, it really does not work very well for this case currently. The CIMS essentially adds the necessary facilities around ODK to allow for tracking individuals and locations and performing follow-up on them without an active Internet connection. It can handle sizable data sets that are fully available offline on each mobile device. For example, it is used to take a census of all people and buildings of Bioko Island, Equatorial Guinea. The following are some important concepts in the CIMS.
 
-### Entities
+### Database Entities
 
 In contrast to ODK's forms, the CIMS maintains a database of real-world entities. The most important are:
 
