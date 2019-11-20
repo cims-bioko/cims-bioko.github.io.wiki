@@ -59,16 +59,18 @@ The above entities are typically created and updated using ODK and are effective
 * Fieldworkers: people with the ability to collect data on a mobile device
 * Campaign: A uniquely-named intervention. It encapsulates all the users, devices, fieldworkers, forms, and behavior required to deploy a campaign using the system.
 
-These are typically created and managed using the CIMS server web application, and are not usually affected by ODK form submissions. In addition to these, the system also manages data for ODK forms and form instances (called "form submissions" in the CIMS).
+These are typically created and managed using the CIMS web application, and are affected by ODK form submissions. In addition to these, the system also manages data for ODK forms and form instances (called "form submissions" in the CIMS).
 
-### Demographic and Extended Forms
+## Bridging The Gap
 
-In the CIMS, there are two types of ODK forms: demographic and extended. Demographic forms capture information about who (individuals) is living where (households) and some simple relationships; they are used to capture a snapshot of the basic demographic makeup of the region. They are collected by fieldworkers using dedicated forms on the tablet, much like extended forms. However, unlike extended forms, demographic forms include key pieces of information necessary for creating and/or maintaining CIMS entities. Upon submission, they undergo critical post-processing procedures that translate forms into database operations to maintain a structured database. This database is subsequently synchronized back to tablets to support subsequent data entry based on the entire population of entities. Extended forms are more loosely connected to the system. They can, but do not necessarily, have associated post-processing procedures. Generally speaking, they do not assume the responsibility of managing the tracked entities. Instead, these forms are anchored to, or are injected with, information from a tracked entity rather than creating or manipulating them.
+To track entities using ODK forms, the CIMS takes advantage of the following capabilities of the ODK-based mobile app:
 
-Examples of both types of forms:
+1. You can register and delete forms from outside the ODK app
+2. You can edit a form from another app and get the result on success
+3. You can send forms from outside the ODK app
+4. You can design forms that can launch activities in another app from ODK 
 
-* Demographic: location, individual, hierarchy (submissions are processed to create records for subsequent data entry)
-* Extended: vaccination visit (submissions only include identifiers from a demographic entity, in this case, individuals)
+These capabilities are used by the CIMS to create, edit and send form instances using the ODK-based mobile app. It can inspect the completed forms and generate an idenftier.
 
 ## Form Life Cycle
 
