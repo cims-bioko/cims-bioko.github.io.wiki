@@ -72,25 +72,32 @@ To track entities using ODK forms, the CIMS takes advantage of the following cap
 
 The CIMS uses these capabilities to control how forms are generated and inspect them after they are complete. Using information contained in completed forms, the system can create entity records locally on the mobile device. In newly generated forms, it can then embed unique identifiers to those entities so the forms reference the entity they are related to. This is how the CIMS supports offline data collection using ODK forms on the mobile device. These forms and entities are temporary though. When forms are sent (submitted) to the server, a similar process is performed to update the server's database. The server database, which contains information from all the various mobile devices submitting forms, is synchronized down to the various mobile devices periodically to ensure they work with recent data.
 
-## Form Life Cycle
+## The Life Of a Form (Instance)
 
-The typical life cycle of a form depends on whether it a demographic form or an extended form. The following attempts to outline a typical process for each.
+The typical life cycle of a form instance depends on whether it is used to populate and maintain entities or one that merely relates to existing entities. The following outlines the typical process for each.
 
-### Demographic Forms
+### Core Forms
 
-Demographic forms are tightly coupled to the CIMS system. Because of this fact, changing the demographic forms often require changes to nearly every piece of the system (server, mobile app). The typical life cycle of a demographic form instance is as follows:
+Previously, forms used to maintain entities like individuals and locations were called 'demographic' or *core* forms. These forms were special in that the system depended directly on them being present. The system also depended on their internal structure. The reason is the server software had built-in rules to handle these forms in order to maintain these core entities. Because of this fact, changing the core forms often required changes to nearly every piece of the system (such as the server and mobile app). However, upcoming changes allow all of these rules to be specified as campaign configuration. This means that a campaign may use whatever forms they wish to populate individuals or locations. The life cycle of such a form is as follows:
 
-1. A form instance is created on the tablet, possibly pre-filled using tablet-local entity data
-2. The created instance is submitted to the server, creating a database record
-3. The record is identified and processed by the form processing service
-4. The record is validated, processed and ultimately incorporated into the core demographic data
-5. Periodically, an administrator runs a task on the demographic surveillance system that converts all demographic data into a format usable to synchronize with the tablets
-6. Periodically, a field worker with supervisor access runs a synchronization process on the tablet to update its local demographic database
-7. The cycle repeats by starting back at item 1 above
+1. A fieldworker navigates down the hierarchy to an entity of interest and taps a launcher button
+2. A form instance is created by the CIMS mobile app, pre-filled using entity data
+3. The form instance is registered with the ODK mobile forms client
+4. The form is launched in the ODK mobile forms client to be edited by a fieldworker
+5. The form is completed by the fieldworker in the ODK mobile forms client
+6. The CIMS mobile app is notified of the completed form and consumes it, creating local entity data, etc.
+
+At this point, the fieldworker can continue creating additional forms, which can reference created local entities by starting back at 1. The forms and entity records created at this stage are provisional and local to the tablet. To make them permanent, the fieldworker submits forms to the server like the following:
+
+7. The fieldworker submits the form to the server
+8. The server detects unprocessed submissions and processes them in order using campaign-specific rules, creating entities, etc.
+10. Peridically, a mobile database export is run for the campaign for synchronizing data to the mobile devices
+11. Periodically, the mobile devices synchronize their data with the export generated on the server
+12. Once the data is synchronized, entities collected on onther devices will be available and the fieldworker can repeat the cycle by starting back at step 1
 
 ### Extended Form
 
-In contrast to the demographic forms, extended forms are loosely coupled to the CIMS system. Most of the system is unaware of the specifics of these forms, meaning that changing them will not usually require changes to every part of the system. The typical life cycle of an extended form is:
+In contrast to the core forms, extended forms are loosely coupled to the CIMS system. Most of the system is unaware of the specifics of these forms, meaning that changing them will not usually require changes to every part of the system. The typical life cycle of an extended form is:
 
 1. A form instance is created on the tablet, possibly related to or pre-filled using local demographic data
 2. The created instance is submitted to the server, creating a database record
