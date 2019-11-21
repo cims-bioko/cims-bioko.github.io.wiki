@@ -61,16 +61,16 @@ The above entities are typically created and updated using ODK and are effective
 
 These are typically created and managed using the CIMS web application, and are affected by ODK form submissions. In addition to these, the system also manages data for ODK forms and form instances (called "form submissions" in the CIMS).
 
-## Bridging The Gap
+## How CIMS Bridges The Gap
 
 To track entities using ODK forms, the CIMS takes advantage of the following capabilities of the ODK-based mobile app:
 
 1. You can register and delete forms from outside the ODK app
 2. You can edit a form from another app and get the result on success
 3. You can send forms from outside the ODK app
-4. You can design forms that can launch activities in another app from ODK 
+4. You can design ODK forms that can launch activities in another app from ODK 
 
-These capabilities are used by the CIMS to create, edit and send form instances using the ODK-based mobile app. It can inspect the completed forms and generate an idenftier.
+These capabilities are used by the CIMS to create, edit, and send ODK form instances using the ODK-based mobile app. It can inspect the completed forms and generate an idenftier.
 
 ## Form Life Cycle
 
