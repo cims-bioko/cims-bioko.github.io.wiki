@@ -70,7 +70,7 @@ To track entities using ODK forms, the CIMS takes advantage of the following cap
 3. You can send forms from outside the ODK app
 4. You can design ODK forms that can launch activities in another app from ODK 
 
-These capabilities are used by the CIMS to create, edit, and send ODK form instances using the ODK-based mobile app. It can inspect the completed forms and generate an idenftier.
+The CIMS uses these capabilities to control how forms are generated and inspect them after they are complete. Using information contained in completed forms, the system can create entity records locally on the mobile device. In newly generated forms, it can then embed unique identifiers to those entities so the forms reference the entity they are related to. This is how the CIMS supports offline data collection using ODK forms on the mobile device. These forms and entities are temporary though. When forms are sent (submitted) to the server, a similar process is performed to update the server's database. The server database, which contains information from all the various mobile devices submitting forms, is synchronized down to the various mobile devices periodically to ensure they work with recent data.
 
 ## Form Life Cycle
 
