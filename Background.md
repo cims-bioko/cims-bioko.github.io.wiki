@@ -114,7 +114,7 @@ Here you can see extended forms are handled in a simpler way. Local entities are
 
 ## The System
 
-CIMS Bioko is comprised of multiple software applications integrated to appear as one system. The high-level structure and responsibilities of its various components are described here.
+CIMS Bioko is comprised of multiple software applications integrated to appear as one. The components and their responsibilities are described here.
 
 ![System Diagram](http://cims-bioko.github.io/images/cims-system-diagram.svg) 
 
