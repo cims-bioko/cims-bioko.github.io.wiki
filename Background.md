@@ -95,14 +95,22 @@ At this point, the fieldworker can continue creating additional forms, which can
 11. Periodically, the mobile devices synchronize their data with the export generated on the server
 12. Once the data is synchronized, entities collected on onther devices will be available and the fieldworker can repeat the cycle by starting back at step 1
 
-### Extended Form
+### Extended Forms
 
-In contrast to the core forms, extended forms are loosely coupled to the CIMS system. Most of the system is unaware of the specifics of these forms, meaning that changing them will not usually require changes to every part of the system. The typical life cycle of an extended form is:
+As mentioned above, historically forms that were not *core* forms and do not maintain entity records like individuals and locations were called extended forms. The CIMS software is unaware of the specifics of extended forms so changing them does not require changes to every part of the system. With upcoming changes, the distinct between these two categories becomes less important since the system will no longer depend on the internals of core forms. In any case, the typical life cycle of an extended form is:
 
-1. A form instance is created on the tablet, possibly related to or pre-filled using local demographic data
-2. The created instance is submitted to the server, creating a database record
+1. A fieldworker navigates down the hierarchy to an entity of interest and taps a launcher button
+2. A form instance is created by the CIMS mobile app, pre-filled using entity data
+3. The form instance is registered with the ODK mobile forms client
+4. The form is launched in the ODK mobile forms client to be edited by a fieldworker
+5. The form is completed by the fieldworker in the ODK mobile forms client
+6. The CIMS mobile app is notified of the completed form *and does nothing*
 
-As you can see, the life cycle for an extended form is much simpler than a demographic form. The data collected never makes its way back to the tablet, so it can not be used to assist in subsequent data entry automatically.
+To make the provisional forms permanent:
+
+7. The fieldworker submits the form to the server
+
+Here you can see extended forms are handled in a simpler way. Local entities are not created or modified on the tablet and the form submission is only stored when submitted to the server. No entities are created and collected data is not synchronized back to the mobile devices.
 
 ## The System
 
