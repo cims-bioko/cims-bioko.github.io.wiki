@@ -118,11 +118,11 @@ CIMS Bioko is comprised of multiple software applications integrated to appear a
 
 ![System Diagram](http://cims-bioko.github.io/images/cims-system-diagram.svg) 
 
-#### On The Server
+### On The Server
 
 CIMS Server is responsible for tracking demographic data (individuals, locations, etc.) and responding to requests from the CIMS Tablet application for validating supervisor logins and demographic data synchronization. Its primary responsibility is handling core form data from the tablets, delivered indirectly through Mirth, to maintain a demographic database. This database is ultimately used, using a manual synchronization process to the CIMS Tablet application, to assist during the data entry process.
 
-### On The Mobile
+### On Mobile
 
 On the tablet, the CIMS is mainly comprised of two applications:
 
@@ -136,3 +136,15 @@ The CIMS Mobile application is the primary interface used by CIMS Bioko fieldwor
 #### CIMS Forms
 
 The ODK Forms application is what handles all form data entry and form download/upload tasks. It is invoked by CIMS Mobile for certain activities, making it appear to be part of a single application. It communicates separately to CIMS Server using ODK protocols and does not directly interact with the CIMS Mobile application.
+
+### Other System Components
+
+There are a few other services and applications that can be used as part of the CIMS, Briefcase and Sidecar.
+
+#### Briefcase
+
+Currently, the system supports the full ODK Briefcase protocol, which means you can use the official ODK Briefcase application with CIMS Server. However, due to instability of the APIs it is likely that a CIMS version of Briefcase may be provided in the future. Typically, Briefcase is used to pull raw form submissions from the server. Once exported the user can export them into tabular CSV data format for importing and analyzing in other tools. This facility can be particularly useful when you are not interested in real-time updates to the data collected and you do not need information about entities like location and individual.
+
+#### Sidecar
+
+This service is one that few users will be aware of when in use, but can be critical in certain deployments - especially when bandwidth is limited and the number of mobile devices syncing on that connection is high. Sidecar is software that can be deployed on an inexpensive computer, such as a Raspberry Pi, that provides fast synchronization services on the local network. Sidecar allows all devices on the local network to sync to it rather than the remote server. This reduces Internet bandwidth usage considerably when there are a large number of devices, since only one copy of a remote database needs to be fetched. For example, without sidecar, if 25 devices in the same office attempt to synchronize a database of 100MB, collectively they will consume 25*100MB of data, or roughly 2.5GB. With sidecar, only the sidecar device syncs the database down. The mobile devices sync to the sidecar, so only a single download of 100MB is performed. In addition to efficient use of data sidecar also can make syncing feel much faster for users because local area network speeds are considerably faster than remote speeds. While the sidecar won't make your Internet connection faster, it will use it better and mobile users will swear it is as fast as lightning.
