@@ -124,10 +124,7 @@ CIMS Server is responsible for tracking demographic data (individuals, locations
 
 ### On Mobile
 
-On the tablet, the CIMS is mainly comprised of two applications:
-
-* CIMS Mobile
-* CIMS Forms
+On the tablet, the CIMS is mainly comprised of two applications: CIMS Mobile and CIMS Forms.
 
 #### CIMS Mobile
 
