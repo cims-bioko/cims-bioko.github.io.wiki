@@ -137,7 +137,7 @@ The CIMS Mobile application is the primary interface used by CIMS Bioko fieldwor
 
 The ODK Forms application is what handles all form data entry and form download/upload tasks. It is invoked by CIMS Mobile for certain activities, making it appear to be part of a single application. It communicates separately to CIMS Server using ODK protocols and does not directly interact with the CIMS Mobile application.
 
-### Other System Components
+### Other Components
 
 There are a few other services and applications that can be used as part of the CIMS, Briefcase and Sidecar.
 
