@@ -118,37 +118,21 @@ CIMS Bioko is comprised of multiple software applications integrated to appear a
 
 ![System Diagram](http://cims-bioko.github.io/images/cims-system-diagram.svg) 
 
-### The Server
-
-On the server-side, CIMS Bioko is made up of three pieces of software:
-
-* CIMS Server (a customized version of OpenHDS)
-* ODK Aggregate
-* Mirth
-
-#### CIMS Server
+#### On The Server
 
 CIMS Server is responsible for tracking demographic data (individuals, locations, etc.) and responding to requests from the CIMS Tablet application for validating supervisor logins and demographic data synchronization. Its primary responsibility is handling core form data from the tablets, delivered indirectly through Mirth, to maintain a demographic database. This database is ultimately used, using a manual synchronization process to the CIMS Tablet application, to assist during the data entry process.
 
-#### ODK Aggregate
+### On The Mobile
 
-ODK Aggregate is responsible for hosting data entry forms used for data collection on the tablet. All form definitions, core and extended, are uploaded by an administrator during deployment of the CIMS Bioko system. The form definitions are downloaded from Aggregate to the tablet and form instances (completed forms) are uploaded to Aggregate from the tablet. Aggregate creates one or more database tables for each form and uploaded forms instances are inserted as records in the table. Depending on whether the form definition is core or extended, the records are either routed to Mirth or used directly for reporting purposes.
+On the tablet, the CIMS is mainly comprised of two applications:
 
-#### Mirth
+* CIMS Mobile
+* CIMS Forms
 
-Mirth is essentially a tool for systems integration. In the CIMS Bioko system, it is employed to deliver core form data uploaded to ODK Aggregate to the demographic system, CIMS Server. It does this by periodically polling the ODK Aggregate database tables corresponding to the core form definitions. Newly uploaded records are identified, marked, transformed into XML and delivered to CIMS Server where they are processed and incorporated into the core demographic database.
+#### CIMS Mobile
 
-### The Tablet
+The CIMS Mobile application is the primary interface used by CIMS Bioko fieldworkers for data entry. The application augments the form-based functionality of the Forms app with support for creating and maintaining entities like location and individual, along with other features. It pre-fills forms with based on where you launch them in a hierarchy. It also communicates with CIMS Server for authenticating the device and for synchronizing data used for offline fieldworker authentication and for entity data captured by other devices.
 
-On the tablet, CIMS Bioko is primarily comprised of two applications:
+#### CIMS Forms
 
-* CIMS Tablet
-* ODK Collect
-
-#### CIMS Tablet
-
-The CIMS Tablet application is the primary interface used by CIMS Bioko users. It is used both by supervisors and field workers to and perform administrative tasks and form data entry respectively. The application is essentially a convenient interface for launching forms in ODK Collect, pre-filled with data based on a location hierarchy. It communicates with CIMS Server for supervisor authentication, and for synchronizing core demographic data used for field worker authentication and pre-filling forms.
-
-#### ODK Collect
-
-The ODK Collect application is what handles all form data entry and form download/upload tasks. It is invoked by CIMS Tablet for certain activities, making it appear to be part of a single application. It only communicates with ODK Aggregate and has no awareness of the CIMS Tablet or Server applications.
+The ODK Forms application is what handles all form data entry and form download/upload tasks. It is invoked by CIMS Mobile for certain activities, making it appear to be part of a single application. It communicates separately to CIMS Server using ODK protocols and does not directly interact with the CIMS Mobile application.
