@@ -67,7 +67,7 @@ These are typically created and managed using the CIMS web application. Last, bu
 
 Before we can do a detailed walk-through of the system flow, it will help to understand, at a basic level, the components of the CIMS system. The CIMS is comprised of multiple software applications. 
 
-![System Diagram](http://cims-bioko.github.io/images/cims-system-diagram.svg) 
+![System Diagram](http://cims-bioko.github.io/images/cims-system-components.svg) 
 
 #### CIMS Server
 
