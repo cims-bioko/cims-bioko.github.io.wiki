@@ -29,7 +29,7 @@ In ODK, forms are files that define the structure, behavior, and language of a s
 
 ### Form Instances
 
-A form instance is the basic unit of data collection in ODK. Each instance corresponds to a survey session with a data collector. It is a file containing answers to questions defined in the form definition. Form instances contain no information about the questions asked, only the results. As a result, form instances are only fully comprehensible when interpreted in the context of the form definition, the template it was created from. For instance, selection questions may not have human-readable labels like "Captured" or "Not captured" and rather could simply contain values like '1' or '2'.
+A form instance is the basic unit of data collection in ODK. Each instance corresponds to a survey session with a data collector. It is a file containing answers to questions defined in the form used to generate it. Form instances contain no information about the questions asked. They only contain the results. As a result, form instances can only be fully understood when interpreted in the context of the form used to generate them. A trivial example is that selection questions may not have human-readable labels like "Captured" or "Not captured" and rather could simply contain values like '1' or '2'.
 
 ### Consequences of using ODK
 
