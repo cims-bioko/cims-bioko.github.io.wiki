@@ -6,39 +6,41 @@ The Campaign Information Management System (CIMS, pronounced "sims") is a collec
 
 ## Basic Usage
 
-The following diagram shows a simplified work flow using the system.
+The following diagram shows a simplified work flow using the system. We will revisit this with a more detailed description once the relevant concepts have been introduced.
 
-![System Diagram](http://cims-bioko.github.io/images/cims-basic-flow.svg)
+![Simplified CIMS Flow Diagram](http://cims-bioko.github.io/images/cims-basic-flow.svg)
 
 Describing the flow from left-to-right: 
 
-1. A form capable of collecting information about a campaign or intervention is designed and uploaded to the CIMS server.
-2. The form is downloaded by fieldworkers using the CIMS tablet software. They use it to collect information in the field where they may not have Internet access.
-3. Once they have Internet connectivity, fieldworkers upload the collected forms to the server.
-4. Lastly, uploaded data is downloaded from the server in order to track progress or build custom reports for decision support.
+1. A campaign manager, or deployer, creates or update a file containing configuration specifying how the system should implement the campaign. They upload it to the CIMS server.
+2. Configuration and data is downloaded to mobile devices by one or more fieldworkers. They use it to collect information in the field where they may not have Internet access.
+3. Once they have Internet connectivity, fieldworkers upload the collected data to the server where it is processed.
+4. Collected data is downloaded from the server by analysts or decisions makers. They then use their prefered tools to build reports for decision support.
+
+This is generally how the CIMS works. However, as mentioned previously, this description is simplified to give an initial feel for what the system actually does before going into finer detail. Before diving into a more detailed description though, we first need to introduce some concepts.
 
 ## ODK Concepts
 
-The CIMS leverages software and concepts from the open source data collection system Open Data Kit (ODK). This choice is both a strength and a weakness. While the tools are well-known and the user interfaces simple enough for many users to comprehend the data collection process, the system has some significant limitations. Understanding these limitations is important to allow you to work with the system and not against it. First, let's introduce some basic ODK concepts. 
+The CIMS leverages software from the open source data collection system Open Data Kit (ODK). This decision was made early in the initial system design, and it is both a strength and a weakness. While the tools are well-known and the user interfaces are simple for many users to comprehend the data collection process, the system has some significant limitations. Understanding these limitations is important to allow you to work with the system and not against it. We will get to that shortly, but first let's introduce the basic ODK concepts. 
 
 ### Forms
 
-In ODK, forms are files that define the structure, behavior, and language(s) of a survey or questionaire. It is used by the Android-based data collection application, ODK Collect, as a template to generate *form instances*. A form instance is actually what is filled-out by the data collector during a survey session.
+In ODK, forms are files that define the structure, behavior, and language of a survey or questionaire. It is used by the data collection application, ODK Collect, as a template to generate *form instances*. A form instance is actually what is filled-out by the data collector during a survey session. 
 
 ### Form Instances
 
-A form instance is the basic unit of data collection in ODK. Each instance corresponds to a survey session with a data collector. It is a file containing answers to questions defined in the form definition. Form instances contain no information about the questions asked and, as a result, form instances are only comprehensible when interpreted in the context of the original form definition. For instance, multiple select questions will not use thier human-readable labels like "Captured" or "Not captpured" and rather could contain values like '1' or '2' meaning the same thing.
+A form instance is the basic unit of data collection in ODK. Each instance corresponds to a survey session with a data collector. It is a file containing answers to questions defined in the form definition. Form instances contain no information about the questions asked, only the results. As a result, form instances are only fully comprehensible when interpreted in the context of the form definition, the template it was created from. For instance, selection questions may not have human-readable labels like "Captured" or "Not captured" and rather could simply contain values like '1' or '2'.
 
 ### Consequences of using ODK
 
-Forms define the structure of a survey. Instances are survey data generated using that template and filled-out by a data collector and can only be fully interpreted along with the form. While not obvious, that instance data is dependendent on the form means that changing a form after instances have been created from it can and will change the meaning and interpretation of data already collected. For these reasons, and some more technical ones, using ODK for long-term data storage comes with the following rules or conventions:
+Summarizing, forms define the structure, behavior, and language of a survey. Form instances are the basic unit of datain ODK. They are generated using the form as a template and completed by a data collector. Form instances contain just data values and can not be fully interpreted without the form. The tight relationship between forms and form instances has consequences. Since understanding the data in an instance is dependendent on the form, changing a form after instances have been created from it can change the meaning and interpretation of data already collected. For this reason, there are some rules to follow to avoid such problems:
 
-* Forms, once deployed, are unchangeable with a few limited exceptions.
+* Forms, once deployed, are unchangeable with minor exceptions.
 * Form instances, once submitted, are unchangeable.
-* As long as changes to a form will not change the interpretation of existing form instances, the updated form can be deployed as another version of the same form. Fixing spelling mistakes in question prompt, for example.
-* If changes to a form will change interpretation of existing form instances, the form identifier should be changed and the form deployed separately, essentially making it a separate form altogether.
+* As long as changes to a form will not change the interpretation of existing form instances, the updated form can be deployed as another version of the same form. For example, fixing spelling mistakes in question prompt.
+* If changes to a form will change interpretation of existing form instances, the form identifier must be changed and deployed as a new form.
 
-So, due to form instances being effectively unchangeable, using them to directly represent real-world entities that change over time is generally not possible without an reasonable amount of effort. Since a major purpose of the CIMS is to capture data on real-world entities like location and individual, using ODK as its primary data collection interface presents an obvious challenge.
+Due to form instances being effectively unchangeable using them to directly represent real-world objects that change over time is generally not possible with a reasonable amount of effort. Since the purpose of the CIMS is to capture data on real-world objects or entities, like location and individual, using this system as its primary data collection interface presents an obvious challenge.
 
 ## CIMS Concepts
 
