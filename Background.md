@@ -6,13 +6,13 @@ The Campaign Information Management System (CIMS, pronounced "sims") is a collec
 
 ## Basic Usage
 
-The following diagram shows a simplified work flow using the system. We will revisit this with a more detailed description once the relevant concepts have been introduced.
+The following diagram shows a simplified work flow using the system. We will revisit this with a more detailed diagram once relevant concepts have been introduced.
 
 ![Simplified CIMS Flow Diagram](http://cims-bioko.github.io/images/cims-basic-flow.svg)
 
 Describing the flow from left-to-right: 
 
-1. A campaign manager, or deployer, creates or update a file containing configuration specifying how the system should implement the campaign. They upload it to the CIMS server.
+1. A campaign manager, or deployer, creates or updates a file containing configuration specifying how the system should implement the campaign. They upload it to the CIMS server.
 2. Configuration and data is downloaded to mobile devices by one or more fieldworkers. They use it to collect information in the field where they may not have Internet access.
 3. Once they have Internet connectivity, fieldworkers upload the collected data to the server where it is processed.
 4. Collected data is downloaded from the server by analysts or decisions makers. They then use their preferred tools to build reports for decision support.
