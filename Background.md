@@ -44,7 +44,7 @@ Form instances being unchangeable presents presents an obvious challenge to the 
 
 ## CIMS Concepts
 
-To be able to easily track real-world entities like individuals and locations over time, ODK is not enough. While its ease of use and features for form development are great for taking surveys, it really does not work very well for longitudinal tracking (tracking the same objects over time). The primary function of the CIMS is to add facilities around ODK to enable tracking entities, such as individuals and locations, over time. By doing this, it has enabled inventory of all the people and buildings of Bioko Island, Equatorial Guinea and in doing so, allows subsequent interventions to directly relate their activities to known locations and households. The following are some important concepts the CIMS introduces outside of ODK.
+To be able to easily track real-world entities like individuals and locations over time, ODK is not enough. Its ease of use and form development features are great for surveys, but not being able to update data collected directly (remember, form instances are unchangeable once submitted) does not work well for tracking the same objects over time. Overcoming that limitation is a primary function of the CIMS. It adds facilities around ODK to enable tracking things such as individuals and locations over time. The following concepts are important for understanding and discussing the system.
 
 ### Database Entities
 
@@ -54,33 +54,71 @@ In contrast to ODK's forms, the CIMS maintains a database of real-world entities
 * Households: geo-locatable locations where individuals reside
 * Individuals: people traceable back to a household
 
-The above entities are typically created and updated using ODK and they effectively constitute an organization's data. The following entities are also represented in the system, but they define details necessary for the operation of the data collection system, not the data itself.
+These are typically created and updated using ODK. They effectively constitute an organization's data. The following entities are also present in the system. They constitute details necessary for the operation of the data collection system and are not the data itself.
 
 * Users: people that will interact with the CIMS server without using the mobile client
 * Devices: mobile data colection devices possibly shared by one or more fieldworkers to collect data
 * Fieldworkers: people with the ability to collect data on a mobile device
 * Campaigns: Uniquely-named interventions. In the system, a campaign encapsulates all the users, devices, fieldworkers, forms, and behavior required to manage a campaign.
 
-These are typically created and managed using the CIMS web application. Finallly, the system also maintains data about ODK forms and form instances, called "form submissions" in the CIMS.
+This data is typically created and managed using the CIMS web application. Last, but not least, the system  maintains data concerning ODK forms and form instances, called "form submissions" in the CIMS.
+
+### System Components
+
+CIMS Bioko is comprised of multiple software applications integrated to appear as one. The components and their responsibilities are described here.
+
+![System Diagram](http://cims-bioko.github.io/images/cims-system-diagram.svg) 
+
+#### Server
+
+CIMS Server is a software application that is run in a data center, like Amazon Web Services. It responsible for delivering content to and accepting form submissions from the CIMS Mobile application. It manages its important data using an external relational database, also hosted in a data center.
+
+#### On Mobile
+
+On the tablet, the CIMS is mainly comprised of two applications: CIMS Mobile and CIMS Forms.
+
+##### CIMS Mobile
+
+The CIMS Mobile application is the primary interface used by CIMS Bioko fieldworkers for data entry. The application augments the form-based functionality of the ODK-based Forms app with support for creating and maintaining entities like location and individual, along with other features. It pre-fills forms with offline data based on where you launch them in a hierarchy. It also communicates with CIMS Server for authenticating the device, for offline fieldworker login, and for synchronizing data captured by other devices.
+
+##### CIMS Forms
+
+The CIMS Forms application is based on ODK Collect and it handles all form data entry and form download/upload tasks. It is invoked by CIMS Mobile for certain activities, making it appear to be part of a single application. It communicates separately to CIMS Server using ODK protocols. It has limited ability to interact with the CIMS Mobile application.
+
+#### Other Components
+
+There are a few other services and applications that can be used as part of the CIMS. They are Briefcase and Sidecar.
+
+##### Briefcase
+
+CIMS Server supports the full ODK Briefcase protocol. This means you can use the official ODK Briefcase application to upload and download forms and form instances (submissions) from CIMS Server. However, due to instability of the ODK APIs it is likely that a CIMS version of Briefcase may need to be provided in the future. Typically, Briefcase is used to pull raw form submissions from the server, not entity data since ODK has no such concept. Once exported, the user can export the submissions into tabular CSV files for importing and analyzing in other tools. This facility can be particularly useful when you are not interested in real-time updates to the data collected and you do not need information about entities like location and individual.
+
+##### Sidecar
+
+This service is one that most users will be unaware of. However, it can be critical in certain deployments especially when bandwidth is limited and the number of mobile devices on that connection is high. Sidecar is software that can be deployed on an inexpensive computer, such as a Raspberry Pi. It provides fast data synchronization services on the local network. Sidecar allows all devices on the local network to sync to it rather than the remote server. This reduces Internet bandwidth usage considerably when there are a large number of devices, since only one copy of a remote database needs to be fetched. 
+
+For example, without sidecar, if 25 devices in the same office attempt to synchronize a database of 100MB, collectively they will consume 25 x 100MB of data, or roughly 2.5GB. With sidecar, only the sidecar device syncs the database down, not the mobile devices. The mobile devices sync only to the sidecar, so only a single download of 100MB is performed. In addition to efficient use of data sidecar also can make syncing feel much faster for users, since local area network speeds are considerably faster than remote speeds. While the sidecar will not make your Internet connection faster, it will use it more efficiently and mobile users will swear it is as fast as lightning.
 
 ## Bridging The Gap
 
-To track entities using ODK forms, the CIMS takes advantage of some important capabilities of the ODK-based mobile app, Collect:
+To track entities using ODK forms, the CIMS takes advantage of some key capabilities of the ODK-based mobile app, Collect:
 
 1. Registering and deleting forms from another app
 2. Editing a form from another app with the ability to get the result on success
 3. Sending forms from another app
 4. Designing forms with questions that can launch another app
 
-By using information contained in completed forms, the system can create entity records locally on the mobile device. In newly generated forms, it can embed unique identifiers to known entities so forms include an explicit reference to related entites, for example a visit form can include ids of the household and/or individuals visited. This is how the CIMS supports offline data collection using ODK forms on the mobile device. The mobile forms and entities are temporary though. When forms are submitted to the server, a similar process is performed to update the server's database. The server database, which then contains information from all the various mobile devices submitting forms, provides synchronization facilities for mobile devices to update their databases to ensure they work with current data.
+## How It Works, The Quick Version
 
-## The Life Of a Form (Instance)
+Users navigate or search a hierarchy of known entities. Once the entity of interest is located, they can launch a new form instance for that entity. When generating new form instances, the CIMS can embed identifiers to existing entities so forms reference to the related entities without requiring action from the user. Upon completion of a form instance, the CIMS can create entity records locally on the mobile device by using information contained in the completed instances. However, ODK forms and entities on any mobile device are temporary. only when forms are submitted to the server is a similar process performed to integrate the form data into a shared server database. The server database, which contains information from all mobile devices submitting forms, is then used to provide cross-device data synchronization to include locations and individuals that other devices collected. This mechanism is key to understanding how the CIMS supports offline data collection for longitudinal entities using ODK forms.
 
-The typical life cycle of a form instance depends on whether it is used to populate and maintain entities or one that merely relates to existing entities. The following outlines the typical process for each.
+## The Life Of a Form Instance
+
+The typical life cycle of a form instance depends on whether it is used to populate and maintain entities or one that merely relates to existing entities. Here we outline the typical process for each.
 
 ### Core Forms
 
-Previously, forms used to maintain entities like individuals and locations were called 'demographic' or *core* forms. These forms were special in that the system depended directly on them being present. The system also depended on their internal structure. This was because the server software had built-in rules to handle these forms in order to maintain these core entities. Because of this fact, changing the core forms often required changes to nearly every piece of the system (such as the server and mobile app). However, upcoming changes allow these rules to be specified as campaign configuration. This means that a campaign may use whatever forms they wish to populate individuals or locations. The life cycle of such a form is as follows:
+Forms that were used to maintain entities like individuals and locations were previously called *demographic* or *core* forms. These forms were special in that the system required them to be present and depended directly on their internal structure. The server software directy handled processing of these forms to maintain these core entities. Because of this fact, changing the core forms or handling often required changes to nearly every piece of the system (such as the server and mobile app). Upcoming changes to the system allow these rules to be specified as campaign configuration making the "core" designation less meaningful. With this new fuctionality, a campaign may use whatever forms they wish to populate individuals or locations. Regardless of what they are called, this category of form is central to tracking entities, like individuals and households, with the CIMS. The life cycle of such a form is as follows:
 
 1. A fieldworker navigates down the hierarchy to an entity of interest and taps a launcher button
 2. A form instance is created by the CIMS mobile app, pre-filled using entity data
@@ -89,7 +127,7 @@ Previously, forms used to maintain entities like individuals and locations were 
 5. The form is completed by the fieldworker in the ODK mobile forms client
 6. The CIMS mobile app is notified of the completed form and consumes it, creating local entity data, etc.
 
-At this point, the fieldworker can continue creating additional forms, which can reference created local entities by starting back at 1. The forms and entity records created at this stage are provisional and local to the tablet. To make them permanent, the fieldworker submits forms to the server like the following:
+At this point, the fieldworker can continue creating additional forms, which can reference local entities by starting back at step 1. The forms and entity records created at this stage are provisional and local to the tablet. To make them permanent, the fieldworker submits forms to the server like the following:
 
 7. The fieldworker submits the form to the server
 8. The server detects unprocessed submissions and processes them in order using campaign-specific rules, creating entities, etc.
@@ -114,36 +152,3 @@ To make the provisional forms permanent:
 
 Here you can see extended forms are handled in a simpler way. Local entities are not created or modified on the tablet and the form submission is only stored when submitted to the server. No entities are created and collected data is not synchronized back to the mobile devices.
 
-## The System
-
-CIMS Bioko is comprised of multiple software applications integrated to appear as one. The components and their responsibilities are described here.
-
-![System Diagram](http://cims-bioko.github.io/images/cims-system-diagram.svg) 
-
-### On The Server
-
-CIMS Server is responsible for tracking demographic data (individuals, locations, etc.) and responding to requests from the CIMS Tablet application for validating supervisor logins and demographic data synchronization. Its primary responsibility is handling core form data from the tablets, delivered indirectly through Mirth, to maintain a demographic database. This database is ultimately used, using a manual synchronization process to the CIMS Tablet application, to assist during the data entry process.
-
-### On Mobile
-
-On the tablet, the CIMS is mainly comprised of two applications: CIMS Mobile and CIMS Forms.
-
-#### CIMS Mobile
-
-The CIMS Mobile application is the primary interface used by CIMS Bioko fieldworkers for data entry. The application augments the form-based functionality of the Forms app with support for creating and maintaining entities like location and individual, along with other features. It pre-fills forms with based on where you launch them in a hierarchy. It also communicates with CIMS Server for authenticating the device and for synchronizing data used for offline fieldworker authentication and for entity data captured by other devices.
-
-#### CIMS Forms
-
-The ODK Forms application is what handles all form data entry and form download/upload tasks. It is invoked by CIMS Mobile for certain activities, making it appear to be part of a single application. It communicates separately to CIMS Server using ODK protocols and does not directly interact with the CIMS Mobile application.
-
-### Other Components
-
-There are a few other services and applications that can be used as part of the CIMS, Briefcase and Sidecar.
-
-#### Briefcase
-
-Currently, the system supports the full ODK Briefcase protocol, which means you can use the official ODK Briefcase application with CIMS Server. However, due to instability of the APIs it is likely that a CIMS version of Briefcase may be provided in the future. Typically, Briefcase is used to pull raw form submissions from the server. Once exported the user can export them into tabular CSV data format for importing and analyzing in other tools. This facility can be particularly useful when you are not interested in real-time updates to the data collected and you do not need information about entities like location and individual.
-
-#### Sidecar
-
-This service is one that few users will be aware of when in use, but can be critical in certain deployments - especially when bandwidth is limited and the number of mobile devices syncing on that connection is high. Sidecar is software that can be deployed on an inexpensive computer, such as a Raspberry Pi, that provides fast synchronization services on the local network. Sidecar allows all devices on the local network to sync to it rather than the remote server. This reduces Internet bandwidth usage considerably when there are a large number of devices, since only one copy of a remote database needs to be fetched. For example, without sidecar, if 25 devices in the same office attempt to synchronize a database of 100MB, collectively they will consume 25*100MB of data, or roughly 2.5GB. With sidecar, only the sidecar device syncs the database down. The mobile devices sync to the sidecar, so only a single download of 100MB is performed. In addition to efficient use of data sidecar also can make syncing feel much faster for users because local area network speeds are considerably faster than remote speeds. While the sidecar won't make your Internet connection faster, it will use it better and mobile users will swear it is as fast as lightning.
