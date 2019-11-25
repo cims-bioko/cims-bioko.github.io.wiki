@@ -54,14 +54,14 @@ In contrast to ODK's forms, the CIMS maintains a database of real-world entities
 * Households: geo-locatable locations where individuals reside
 * Individuals: people traceable back to a household
 
-The above entities are typically created and updated using ODK and are effectively the user's data. The following entities are also represented in the system. They define the details necessary for the operation of the data collection system.
+The above entities are typically created and updated using ODK and they effectively constitute an organization's data. The following entities are also represented in the system, but they define details necessary for the operation of the data collection system, not the data itself.
 
 * Users: people that will interact with the CIMS server without using the mobile client
-* Devices: a mobile data colection device possibly shared by one or more fieldworkers to collect data
+* Devices: mobile data colection devices possibly shared by one or more fieldworkers to collect data
 * Fieldworkers: people with the ability to collect data on a mobile device
-* Campaign: A uniquely-named intervention. It encapsulates all the users, devices, fieldworkers, forms, and behavior required to deploy a campaign using the system.
+* Campaigns: Uniquely-named interventions. In the system, a campaign encapsulates all the users, devices, fieldworkers, forms, and behavior required to manage a campaign.
 
-These are typically created and managed using the CIMS web application, and are affected by ODK form submissions. In addition to these, the system also manages data for ODK forms and form instances (called "form submissions" in the CIMS).
+These are typically created and managed using the CIMS web application. Finallly, the system also maintains data about ODK forms and form instances, called "form submissions" in the CIMS.
 
 ## Bridging The Gap
 
