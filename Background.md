@@ -85,19 +85,27 @@ The CIMS Forms application is based on ODK Collect and it handles all form data 
 
 #### Other Components
 
-There are a few other services and applications that can be used as part of the CIMS, namely Briefcase and Sidecar. These are not essential for understanding the system conceptually, but are mentioned here since they are likely to be encountered in a real deployment.
+There are a few other services and applications that can be used as part of the CIMS. These are not essential for understanding the system conceptually, but are mentioned here since they are likely to be encountered in a real deployment.
+
+##### CIMS Convert
+
+A conversion service that can convert form definitions written using XLSForm into ODK's native XML format. This service is primarily provided as an online conversion service for CIMS Server so it can support direct upload of XLSForm. However, it can often be helpful and/or necessary for users to perform a conversion manually. Examples of these can be when using functionality only available in the native format, or when trying to diagnose problems with automatic conversion.
+
+##### CIMS Validate
+
+Similar to Convert, it is an online validation service for ODK's native XML form format. This is provided mostly as a service for CIMS Convert, but it can be used directly when form authors want to validate a hand-edited XML form definition.
 
 ##### Briefcase
 
-CIMS Server supports the full ODK Briefcase protocol so you can use the official ODK Briefcase application to upload and download forms and form instances (submissions) from CIMS Server. Typically, Briefcase is used to pull raw form submissions from the server (not entity data like individual or location since ODK has no such concept). Once fetched, the user can export the submissions into tabular CSV files for importing and analyzing in other tools. This facility can be particularly useful when you are not interested in real-time updates to the data collected and you do not need information about entities like location and individual.
+CIMS Server supports the full ODK Briefcase protocol so you can use the official ODK Briefcase application to upload and download forms and form instances (submissions) from CIMS Server. Typically, Briefcase is used to pull raw form submissions from the server. Once fetched, the user can export the submissions into tabular CSV files for importing and analyzing in other tools. This facility can be particularly useful when you are not interested in real-time updates to the data collected and you do not need information about entities like location and individual.
 
 ##### Sidecar
 
-Sidecar is software that can be deployed on an inexpensive computer, such as a Raspberry Pi and it can be critical in certain deployments, especially when bandwidth is limited and the number of mobile devices on that connection is high. It provides efficient data synchronization services on a local network. Sidecar allows all devices on the same network to sync to it rather than the remote server. This can drastically reduce Internet bandwidth usage when there are a large number of devices since only one copy of a remote database needs to be fetched from the Internet regardless of the number of devices on the local network. 
+Sidecar is software that can be deployed on an inexpensive computer, such as a Raspberry Pi to a local network where mobile devices will be synchronizing. It can be critical in certain deployments, especially when bandwidth is limited and the number of mobile devices on that connection is high. It provides efficient data synchronization services on a local network by allowing devices on the local network to sync to it rather than the remote server. This can drastically reduce Internet bandwidth usage when there are a large number of devices. 
 
 For example, without sidecar, if 25 devices in the same office attempt to synchronize a database of 100MB, collectively they will consume 25 x 100MB of data, or roughly 2.5GB. With sidecar, only the sidecar device syncs the database down, not the mobile devices. The mobile devices sync only to the sidecar, so only a single download of 100MB is performed. In addition to efficient use of data, Sidecar also can make syncing feel much faster for users, since local area network speeds are considerably faster than remote speeds.
 
-## How CIMS Bridges The Gap
+## CIMS: Bridging The Gap
 
 To track entities using ODK forms, the CIMS takes advantage of some key capabilities of the ODK-based mobile app, Collect:
 
@@ -106,11 +114,11 @@ To track entities using ODK forms, the CIMS takes advantage of some key capabili
 3. Sending forms from another app
 4. Designing forms with questions that can launch another app
 
-## How It Works, The Quick Version
+### How It Works, The Quick Version
 
 Users navigate or search a hierarchy of known entities. Once the entity of interest is located, they can launch a new form instance for that entity. When generating new form instances, the CIMS can embed identifiers to existing entities so forms reference to the related entities without requiring action from the user. Upon completion of a form instance, the CIMS can create entity records locally on the mobile device by using information contained in the completed instances. However, ODK forms and entities on any mobile device are temporary. only when forms are submitted to the server is a similar process performed to integrate the form data into a shared server database. The server database, which contains information from all mobile devices submitting forms, is periodically used to provide cross-device data synchronization to include locations and individuals that other devices collected.
 
-## The Life Of a Form Instance
+### Detailed Usage
 
 The typical life cycle of a form instance depends on whether it is used to populate and maintain entities or one that merely relates to existing entities. Here we outline the typical process for each.
 
