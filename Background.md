@@ -25,7 +25,7 @@ The CIMS leverages software from the open source data collection system Open Dat
 
 ### Forms
 
-In ODK, forms are files that define the structure, behavior, and language of a survey or questionaire. It is used by the data collection application, ODK Collect, as a template to generate *form instances*. A form instance is actually what is filled-out by the data collector during a survey session. 
+In ODK, forms are files that define the structure, behavior, and language of a survey or questionaire. It is used by the data collection application, ODK Collect, as a template to generate *form instances*.
 
 ### Form Instances
 
