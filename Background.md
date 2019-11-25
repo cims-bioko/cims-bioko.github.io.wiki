@@ -107,7 +107,7 @@ For example, without sidecar, if 25 devices in the same office attempt to synchr
 
 ## CIMS: Bridging The Gap
 
-To track entities using ODK forms, the CIMS takes advantage of some key capabilities of the ODK-based mobile app, Collect:
+To track entities using ODK forms, the CIMS takes advantage of some key capabilities of the ODK-based mobile app, CIMS Forms:
 
 * Registering and deleting forms from another app
 * Editing a form from another app with the ability to get the result on success
