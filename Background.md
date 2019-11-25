@@ -101,7 +101,7 @@ CIMS Server supports the full ODK Briefcase protocol so you can use the official
 
 ##### Sidecar
 
-Sidecar is software that can be deployed on an inexpensive computer, such as a Raspberry Pi to a local network where mobile devices will be synchronizing. It can be critical in certain deployments, especially when bandwidth is limited and the number of mobile devices on that connection is high. It provides efficient data synchronization services on a local network by allowing devices on the local network to sync to it rather than the remote server. This can drastically reduce Internet bandwidth usage when there are a large number of devices. 
+Sidecar is software that can be deployed on an inexpensive computer, such as a Raspberry Pi, to a local network where mobile devices will be synchronizing. It can be critical in certain deployments, especially when bandwidth is limited and the number of mobile devices on that connection is high. It provides efficient data synchronization services on a local network by allowing devices on the local network to sync to it rather than the remote server. This can drastically reduce Internet bandwidth usage when there are a large number of devices. 
 
 For example, without sidecar, if 25 devices in the same office attempt to synchronize a database of 100MB, collectively they will consume 25 x 100MB of data, or roughly 2.5GB. With sidecar, only the sidecar device syncs the database down, not the mobile devices. The mobile devices sync only to the sidecar, so only a single download of 100MB is performed. In addition to efficient use of data, Sidecar also can make syncing feel much faster for users, since local area network speeds are considerably faster than remote speeds.
 
