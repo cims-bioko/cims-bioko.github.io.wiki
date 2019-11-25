@@ -33,14 +33,14 @@ A form instance is the basic unit of data collection in ODK. Each instance corre
 
 ### Consequences of using ODK
 
-Summarizing, forms define the structure, behavior, and language of a survey. Form instances are the basic unit of data. They are generated using the form as a template and are completed by a data collector using a data collection application. Form instances contain just data values and can not be fully understood without the form. This close relationship between forms and form instances has consequences. Since understanding the data in an instance is dependendent on the form, changing a form after instances have been created from it can change the meaning of data already collected. For this reason, the ODK community recommends conventions or rules to follow to avoid such problems:
+Summarizing, forms define the structure, behavior, and language of a survey. Form instances are the basic unit of data generated using the form as a template. Form instances are completed by a data collector using a data collection application and they contain just data values and can not be fully understood without the form. This close relationship between forms and form instances means that understanding the data in an instance is critically dependent on the form used to generate it. Changing a form after instances have been created from it can change the meaning of data already collected. For this reason, the ODK community recommends conventions or rules to follow to avoid such problems:
 
 * Forms, once deployed, are unchangeable with minor exceptions.
 * Form instances, once submitted, are unchangeable.
 * As long as changes to a form will not change the interpretation of existing form instances, the updated form can be deployed as another version of the same form. For example, fixing spelling mistakes in question prompt.
 * If changes to a form will change interpretation of existing form instances, the form must be changed and deployed as a new form, not as a new version of the original.
 
-Form instances being effectively unchangeable presents presents an obvious challenge. The goal of the CIMS is to represent real-world objects that change over time. Somehow, the CIMS has to overcome this limitation.
+Form instances being unchangeable presents presents an obvious challenge to the goal of the CIMS, which is to represent real-world objects that change over time. So, the CIMS has to overcome this limitation.
 
 ## CIMS Concepts
 
