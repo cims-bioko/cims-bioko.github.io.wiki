@@ -15,7 +15,7 @@ Describing the flow from left-to-right:
 1. A campaign manager, or deployer, creates or update a file containing configuration specifying how the system should implement the campaign. They upload it to the CIMS server.
 2. Configuration and data is downloaded to mobile devices by one or more fieldworkers. They use it to collect information in the field where they may not have Internet access.
 3. Once they have Internet connectivity, fieldworkers upload the collected data to the server where it is processed.
-4. Collected data is downloaded from the server by analysts or decisions makers. They then use their prefered tools to build reports for decision support.
+4. Collected data is downloaded from the server by analysts or decisions makers. They then use their preferred tools to build reports for decision support.
 
 This is generally how the CIMS works. However, as mentioned previously, this description is simplified to give an initial feel for what the system actually does before going into finer detail. Before diving into a more detailed description though, we first need to introduce some concepts.
 
