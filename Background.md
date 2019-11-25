@@ -21,7 +21,7 @@ This is generally how the CIMS works. However, as mentioned previously, this des
 
 ## ODK Concepts
 
-The CIMS leverages software from the open source data collection system Open Data Kit (ODK). This decision was made early in the initial system design, and it is both a strength and a weakness. While the tools are well-known and the user interfaces are simple for many users to comprehend the data collection process, the system has some significant limitations. Understanding these limitations is important to allow you to work with the system and not against it. We will get to that shortly, but first let's introduce the basic ODK concepts. 
+The CIMS leverages software from the open source data collection system Open Data Kit (ODK). This decision was made early in the initial system design, and it is both a strength and a weakness. While the tools are well-known and the user interfaces are simple for many users to comprehend the data collection process, the system has some significant limitations. Understanding these limitations is important to allow you to work with the system and not against it. We will get to that shortly. First let's introduce the basic ODK concepts. 
 
 ### Forms
 
