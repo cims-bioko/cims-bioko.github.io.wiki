@@ -17,7 +17,7 @@ Describing the flow from left-to-right:
 3. Once they have Internet connectivity, fieldworkers upload the collected data to the server where it is processed.
 4. Collected data is downloaded from the server by analysts or decisions makers. They then use their preferred tools to build reports for decision support.
 
-This is generally how the CIMS works. However, as mentioned previously, this description is simplified to give an initial feel for what the system actually does before going into finer detail. Before diving into a more detailed description though, we first need to introduce some concepts.
+This is generally how the CIMS works. However, as mentioned previously, this description is simplified. It is not complete and it is provided here only to give an initial feel for what the system does before going into finer detail. Before that however, we first need to introduce some concepts.
 
 ## ODK Concepts
 
