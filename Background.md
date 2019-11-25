@@ -33,7 +33,7 @@ A form instance is the basic unit of data collection in ODK. Each instance corre
 
 ### Consequences of using ODK
 
-Summarizing, forms define the structure, behavior, and language of a survey. Form instances are the basic unit of data generated using the form as a template. Form instances are completed by a data collector using a data collection application and they contain just data values and can not be fully understood without the form. This close relationship between forms and form instances means that understanding the data in an instance is critically dependent on the form used to generate it. Changing a form after instances have been created from it can change the meaning of data already collected. For this reason, the ODK community recommends conventions or rules to follow to avoid such problems:
+The close relationship between forms and form instances means that understanding the data in an instance is critically dependent on the form used to generate it. Changing a form after instances have been created from it can change the meaning of data already collected. For this reason, the ODK community recommends conventions or rules to follow to avoid such problems:
 
 * Forms, once deployed, are unchangeable with minor exceptions.
 * Form instances, once submitted, are unchangeable.
