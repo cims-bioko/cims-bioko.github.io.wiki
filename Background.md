@@ -44,7 +44,7 @@ Form instances being effectively unchangeable presents presents an obvious chall
 
 ## CIMS Concepts
 
-To be able to easily track real-world entities like individuals and locations over time, ODK is not enough. While its ease of use and features for form development are great for taking surveys, it really does not work very well for longitudinal tracking (tracking over time). The primary function of the CIMS is to add facilities around ODK to enable tracking entities, such as individuals and locations, over time. By enabling inventory of all the people and buildings of Bioko Island, Equatorial Guinea it allows subsequent interventions to directly relate their activities to known locations and households. The following are some important concepts the CIMS introduces outside of ODK.
+To be able to easily track real-world entities like individuals and locations over time, ODK is not enough. While its ease of use and features for form development are great for taking surveys, it really does not work very well for longitudinal tracking (tracking the same objects over time). The primary function of the CIMS is to add facilities around ODK to enable tracking entities, such as individuals and locations, over time. By doing this, it has enabled inventory of all the people and buildings of Bioko Island, Equatorial Guinea and in doing so, allows subsequent interventions to directly relate their activities to known locations and households. The following are some important concepts the CIMS introduces outside of ODK.
 
 ### Database Entities
 
