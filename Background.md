@@ -65,14 +65,14 @@ These are typically created and managed using the CIMS web application. Finallly
 
 ## Bridging The Gap
 
-To track entities using ODK forms, the CIMS takes advantage of the following capabilities of the ODK-based mobile app:
+To track entities using ODK forms, the CIMS takes advantage of some important capabilities of the ODK-based mobile app, Collect:
 
-1. You can register and delete forms from outside the ODK app
-2. You can edit a form from another app and get the result on success
-3. You can send forms from outside the ODK app
-4. You can design ODK forms that can launch activities in another app from ODK 
+1. Registering and deleting forms from another app
+2. Editing a form from another app with the ability to get the result on success
+3. Sending forms from another app
+4. Designing forms with questions that can launch another app
 
-The CIMS uses these capabilities to control how forms are generated and inspect them after they are complete. Using information contained in completed forms, the system can create entity records locally on the mobile device. In newly generated forms, it can embed unique identifiers to known entities so forms include an explicit reference to related entites, for example a visit form can include ids of the household and/or individuals visited. This is how the CIMS supports offline data collection using ODK forms on the mobile device. The mobile forms and entities are temporary though. When forms are submitted to the server, a similar process is performed to update the server's database. The server database, which then contains information from all the various mobile devices submitting forms, provides synchronization facilities for mobile devices to update their databases to ensure they work with current data.
+By using information contained in completed forms, the system can create entity records locally on the mobile device. In newly generated forms, it can embed unique identifiers to known entities so forms include an explicit reference to related entites, for example a visit form can include ids of the household and/or individuals visited. This is how the CIMS supports offline data collection using ODK forms on the mobile device. The mobile forms and entities are temporary though. When forms are submitted to the server, a similar process is performed to update the server's database. The server database, which then contains information from all the various mobile devices submitting forms, provides synchronization facilities for mobile devices to update their databases to ensure they work with current data.
 
 ## The Life Of a Form (Instance)
 
