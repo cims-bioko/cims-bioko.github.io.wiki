@@ -109,10 +109,10 @@ For example, without sidecar, if 25 devices in the same office attempt to synchr
 
 To track entities using ODK forms, the CIMS takes advantage of some key capabilities of the ODK-based mobile app, Collect:
 
-1. Registering and deleting forms from another app
-2. Editing a form from another app with the ability to get the result on success
-3. Sending forms from another app
-4. Designing forms with questions that can launch another app
+* Registering and deleting forms from another app
+* Editing a form from another app with the ability to get the result on success
+* Sending forms from another app
+* Designing forms with questions that can launch another app
 
 ![Detailed CIMS Flow Diagram](http://cims-bioko.github.io/images/cims-detailed-flow.svg)
 
