@@ -40,11 +40,11 @@ The close relationship between forms and form instances means that understanding
 * As long as changes to a form will not change the interpretation of existing form instances, the updated form can be deployed as another version of the same form. For example, fixing spelling mistakes in question prompt.
 * If changes to a form will change interpretation of existing form instances, the form must be changed and deployed as a new form, not as a new version of the original.
 
-Form instances being unchangeable presents presents an obvious challenge to the goal of the CIMS, which is to represent real-world objects that change over time. So, the CIMS has to overcome this limitation.
+Form instances being unchangeable presents presents an obvious challenge to the goal of the CIMS, which is to represent real-world objects that change over time.
 
 ## CIMS Concepts
 
-To be able to easily track real-world entities like individuals and locations over time, ODK is not enough. Its ease of use and form development features are great for surveys, but not being able to update data collected directly (remember, form instances are unchangeable once submitted) does not work well for tracking the same objects over time. Overcoming that limitation is a primary function of the CIMS. It adds facilities around ODK to enable tracking things such as individuals and locations over time. The following concepts are important for understanding and discussing the system.
+ODK is not enough to be able to easily track real-world entities like individuals and locations over time. Its ease of use and form development features are great for surveys, but not being able to update data collected directly (remember, form instances are unchangeable once submitted) does not work well for maintaining the same objects over time. Overcoming that limitation is a primary function of the CIMS. It adds facilities around ODK to enable tracking things such as individuals and locations over time. The following concepts are important for understanding and discussing the system.
 
 ### Database Entities
 
