@@ -114,19 +114,35 @@ To track entities using ODK forms, the CIMS takes advantage of some key capabili
 * Sending forms from another app
 * Designing forms with questions that can launch another app
 
-### How It Works: The Quick Version
+### How It Works, For The Impatient
 
 Using the CIMS Mobile app, users navigate or search a hierarchy of known entities. Once the entity of interest is located, they launch a new form instance for that entity. CIMS Mobile generates new form instances for CIMS Forms and, depending on the campaign, can embed identifiers to existing entities. This allows the system to ensure that forms reference the related entities without requiring any action from the user. CIMS Mobile registers the generated instance with CIMS Forms and launches it for editing by the user. Upon completion of a form instance, CIMS Mobile gets a result notification in return and using information contained in the completed instance, again depending on the campaign, it can create entity records locally. This is how a network of entities can be constructed offline on the mobile device using ODK. However, ODK forms and created entities on the mobile device are temporary. Only when completed forms are submitted to the server is a similar process performed to integrate the form data into a shared server database. That server database contains information from all mobile devices and is used to periodically provide data synchronization to ensure devices stay up-to-date with entities that other devices collected.
 
 ### Detailed Usage
 
+Let's revisit the simple flow diagram we started with and add some more detail on how the system is typically used. Here is that diagram from before, updated to include a few more details: a numbered ordering to show the relative order of steps in the process, and some miniature diagrams at each step to make the important item or process occurring at that step more clear.
+
 ![Detailed CIMS Flow Diagram](http://cims-bioko.github.io/images/cims-detailed-flow.svg)
 
-The typical life cycle of a form instance depends on whether it is used to populate and maintain entities or one that merely relates to existing entities. Here we outline the typical process for each.
+Before we start, it is worth noting that the diagram here does not represent all possible flows supported by the system. It represents the most common flow for campaigns that will model entities like individuals or households. Simpler flows are common for forms that don't need to create or update entities and instead only wish to attach collected data to existing ones. With that said, let's break down the diagram.
 
-### Core Forms
+#### Step 1: Campaign Setup
 
-Forms that were used to maintain entities like individuals and locations were previously called *demographic* or *core* forms. These forms were special in that the system required them to be present and depended directly on their internal structure. The server software directy handled processing of these forms to maintain these core entities. Because of this fact, changing the core forms or handling often required changes to nearly every piece of the system (such as the server and mobile app). Upcoming changes to the system allow these rules to be specified as campaign configuration making the "core" designation less meaningful. With this new fuctionality, a campaign may use whatever forms they wish to populate individuals or locations. Regardless of what they are called, this category of form is central to tracking entities, like individuals and households, with the CIMS. The life cycle of such a form is as follows:
+To setup a campaign, an operator with campaign privileges creates a new campaign. This starts with creating a new, uniquely named, campaign record using the CIMS web application. Once the campaign exists, the operator uploads the campaign configuration consisting of ODK forms and a campaign file. 
+
+##### The Campaign File 
+
+The campaign file is a zip file containing configuration necessary for the CIMS systems to implement the campaign on both mobile and server-side. Currently, the system supports specifying the following in the campaign file:
+
+* Navigation Hierarchy (Mobile): The Mobile app expects a hierarchy of uniform depth with named levels. Using the campaign file, a campaign defines hierarchy levels to match the campaign area or activity.
+* Navigation Modules (mobile): Navigation modules define how forms are bound to the hierarchy in the Mobile app, how forms should be processed (using form builders and consumers, discussed shortly), and other details like label translations.
+* Form Builders (mobile): Form builders define procedures for how the CIMS Mobile app should pre-populate an ODK form given its launch context. This is how the system can embed entity information in ODK forms.
+* Form Consumers (mobile): Form consumers define procedures for how to consume completed ODK forms. When a campaign is maintaining entities with the forms, consumers typically are what performs creation and updating.
+* Translations (mobile and server): Allows specifying translatable messages to support multi-language campaigns.
+* Database Export (server): Defines a mobile database export procedure for mobile data synchronization. Campaigns can customize the schedule and content of the mobile database delivered to mobile clients during sync.
+* Form Processors (server): Form processors define the procedure for consuming a form on the server. These are much like Form Consumers on the mobile client, but the procedures often differ due to complexities of dealing with submissions from multiple mobile clients.
+
+In the flow diagram, the document and gear icons represent the ODK forms and various behavior to handle them specified in the campaign file.
 
 1. A fieldworker navigates down the hierarchy to an entity of interest and taps a launcher button
 2. A form instance is created by the CIMS mobile app, pre-filled using entity data
