@@ -144,6 +144,40 @@ The campaign file is a zip file containing configuration necessary for the CIMS 
 
 In the flow diagram, the document and gear icons represent the ODK forms and various behavior to handle them specified in the campaign file.
 
+#### Step 2: Mobile Data Export
+
+Once the campaign file is uploaded, the CIMS Server has everything it needs to build its first campaign database for the mobile client. It uses this configuration to build the initial database so that mobile clients will properly download their initial content during setup.
+
+In the flow diagram, the large cylinder represents the shared campaign database, the gear represents the Database Export defined for the campaign, and the small cylinder represents the mobile database generated as the result of running the Database Export on the shared database.
+
+#### Step 3: Download/Update Campaign Data
+
+When a device is first setup for a campaign or when campaign data or configuration changes, the mobile device will automatically download the relevant campaign and data updates. This is what ensures that campaign devices see data that other devices, and that they are running the correct procedures for the campaign.
+
+#### Step 4: Launch A Form
+
+Once campaign configuration and data is up to date on the device, it can be used to perform data entry. The general procedure for this is described briefly in the section "How It Works, For The Impatient". After the fieldworker signs into the mobile app using their unique fieldworker login, the user selects a relevant navigation module, navigates the hierachy or searches to find an entity of interest and launches a form by selecting a form launcher button. This causes the application to generate a new form, pre-populate it using the Form Builder specified in the campaign file, and launch the form for editing in the CIMS Form app.
+
+#### Step 5: Complete A Form
+
+After successfully editing a new form, the fieldworker completes it in the CIMS Form app. This notifies the CIMS Mobile app which then runs the Form Consumer specified in the campaign file. Depending on the consumer, this could create new entities in the hierarchy. The fieldworker then may proceed to navigate to the new entities and continue the data entry process by launching form from those entities.
+
+The mini diagram next to the users with a tablet shows a cylinder representing the mobile database, a gear labeled 4* representing the form builder, a document representing the generated form instance, a gear labeled 5 representing the form consumer, which then can modify the mobile database with new or updated entities.
+
+Step 4 and 5 can be performed in a loop for as long as necessary to capture the data offline.
+
+#### Step 6: Submit Forms
+
+As mentioned briefly in the section "How It Works, For The Impatient", ODK forms and entities created or updated on the mobile device are temporary. The changes are made permanent and are shared by submitting the forms to the server.
+
+#### Step 7: Form Processing
+
+To integrate form submissions into the shared database, CIMS Server periodically processes uploaded form submissions using the Form Processors specified in active campaigns. A form processor is similar to the form consumer on the mobile side, but instead of dealing with just the local mobile database, form processors have to properly handle form submissions from multiple devices and successfully merging (or rejecting) the changes into the shared database. After this step, the flow can follow two possible paths: the mobile database is updated and mobile devices updated via 2*, or the data collection process may be complete and we can continue to Step 8.
+
+#### Step 8: Data Analysis
+
+Depending on the campaign requirements, step 8 may happen concurrently with active campaign activities or after. The method of accessing the campaign data may be different depending on the scenario as well. For operational users, real-time updates to the data are the most helpful, for example live dashboards that can be consulted regularly for feedback on campaign progress or quality. For modelers or other traditional analysts, they may prefer to have more complete finalized information at the end of the campaign. In both cases, the form submissions and/or entities created during the campaign are accessed from the system (either using ODK tools, or by traditional relational database access) and used by the analysts preferred tools. The CIMS intentionally does not attempt to handle analysis directly, since there are far better tools out there for that purpose.
+
 1. A fieldworker navigates down the hierarchy to an entity of interest and taps a launcher button
 2. A form instance is created by the CIMS mobile app, pre-filled using entity data
 3. The form instance is registered with the ODK mobile forms client
