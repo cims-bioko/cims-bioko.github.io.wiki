@@ -114,13 +114,13 @@ To track entities using ODK forms, the CIMS takes advantage of some key capabili
 * Sending forms from another app
 * Designing forms with questions that can launch another app
 
-![Detailed CIMS Flow Diagram](http://cims-bioko.github.io/images/cims-detailed-flow.svg)
+### How It Works: The Quick Version
 
-### How It Works, The Quick Version
-
-Users navigate or search a hierarchy of known entities. Once the entity of interest is located, they can launch a new form instance for that entity. When generating new form instances, the CIMS can embed identifiers to existing entities so forms reference the related entities without requiring action from the user. Upon completion of a form instance, the CIMS can create entity records locally on the mobile device by using information contained in the completed instances. However, ODK forms and entities on any mobile device are temporary. only when forms are submitted to the server is a similar process performed to integrate the form data into a shared server database. The server database, which contains information from all mobile devices submitting forms, is periodically used to provide cross-device data synchronization to include locations and individuals that other devices collected.
+Users navigate or search a hierarchy of known entities. Once the entity of interest is located, they launch a new form instance for that entity. CIMS Mobile generates new form instances for CIMS Forms and depending on the campaign, can embed identifiers to existing entities. This allows the system to ensure that forms reference the related entities without requiring any action from the user. Upon completion of a form instance, CIMS Mobile gets a result notification and using information contained in the completed instance and, again depending on the campaign, can create entity records locally. This is how a network of entities can be constructed offline on the mobile device using ODK. Howewever, ODK forms and created entities on the mobile device are temporary. Only when completed forms are submitted to the server is a similar process performed to integrate the form data into a shared server database. That server database contains information from all mobile devices and is used to periodically provide data synchronization so all devices stay up-to-date with locations and individuals that other devices collected.
 
 ### Detailed Usage
+
+![Detailed CIMS Flow Diagram](http://cims-bioko.github.io/images/cims-detailed-flow.svg)
 
 The typical life cycle of a form instance depends on whether it is used to populate and maintain entities or one that merely relates to existing entities. Here we outline the typical process for each.
 
