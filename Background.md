@@ -177,36 +177,3 @@ To integrate form submissions into the shared database, CIMS Server periodically
 #### Step 8: Data Analysis
 
 Depending on the campaign requirements, step 8 may happen concurrently with active campaign activities or after. The method of accessing the campaign data may be different depending on the scenario as well. For operational users, real-time updates to the data are the most helpful, for example live dashboards that can be consulted regularly for feedback on campaign progress or quality. For modelers or other traditional analysts, they may prefer to have more complete finalized information at the end of the campaign. In both cases, the form submissions and/or entities created during the campaign are accessed from the system (either using ODK tools, or by traditional relational database access) and used by the analysts preferred tools. The CIMS intentionally does not attempt to handle analysis directly, since there are far better tools out there for that purpose.
-
-1. A fieldworker navigates down the hierarchy to an entity of interest and taps a launcher button
-2. A form instance is created by the CIMS mobile app, pre-filled using entity data
-3. The form instance is registered with the ODK mobile forms client
-4. The form is launched in the ODK mobile forms client to be edited by a fieldworker
-5. The form is completed by the fieldworker in the ODK mobile forms client
-6. The CIMS mobile app is notified of the completed form and consumes it, creating local entity data, etc.
-
-At this point, the fieldworker can continue creating additional forms, which can reference local entities by starting back at step 1. The forms and entity records created at this stage are provisional and local to the tablet. To make them permanent, the fieldworker submits forms to the server like the following:
-
-7. The fieldworker submits the form to the server
-8. The server detects unprocessed submissions and processes them in order using campaign-specific rules, creating entities, etc.
-10. Peridically, a mobile database export is run for the campaign for synchronizing data to the mobile devices
-11. Periodically, the mobile devices synchronize their data with the export generated on the server
-12. Once the data is synchronized, entities collected on onther devices will be available and the fieldworker can repeat the cycle by starting back at step 1
-
-### Extended Forms
-
-As mentioned above, historically forms that were not *core* forms and do not maintain entity records like individuals and locations were called extended forms. The CIMS software is unaware of the specifics of extended forms so changing them does not require changes to every part of the system. As mentioned previously, when campaigns can configure their own rules, the core/extended categories blur a bit, since the system will know very little about all forms and processing details will be part of campaign configuration. However, these categories likely will still be present. Some forms will populate and manage entity data and the forms themselves will not be as useful as the entities they manipulate. Other forms will only reference those entities to capture their relationship, such as a visit form including a location or individual id. In this case, the forms submissions themselves are the primary data source, there are no entities the supercede their purpose. These types of forms can often simpler to deploy and are easier to access with tools like Briefcase (as long as you don't need to merge entity data with them as well). The typical life cycle of an extended form is:
-
-1. A fieldworker navigates down the hierarchy to an entity of interest and taps a launcher button
-2. A form instance is created by the CIMS mobile app, pre-filled using entity data
-3. The form instance is registered with the ODK mobile forms client
-4. The form is launched in the ODK mobile forms client to be edited by a fieldworker
-5. The form is completed by the fieldworker in the ODK mobile forms client
-6. The CIMS mobile app is notified of the completed form *and does nothing*
-
-To make the provisional forms permanent:
-
-7. The fieldworker submits the form to the server
-
-Here you can see extended forms are handled in a simpler way. Local entities are not created or modified on the tablet and the form submission is only stored when submitted to the server. No entities are created and collected data is not synchronized back to the mobile devices.
-
